@@ -1,0 +1,1119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free UTM Builder — Campaign URL Generator | Bitly</title>
+  <meta name="description" content="Build UTM-tagged campaign URLs in seconds. Free UTM parameter builder with link shortening. Track your marketing campaigns with ease." />
+  <meta name="keywords" content="UTM builder, campaign URL builder, UTM parameters, UTM generator, link tracking, campaign tracking, Google Analytics UTM" />
+  <meta property="og:title" content="Free UTM Campaign URL Builder | Bitly" />
+  <meta property="og:description" content="Build UTM-tagged campaign URLs in seconds. Free tool with built-in link shortening." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #ee6123;
+      --orange-hover: #d4551d;
+      --orange-light: rgba(238, 97, 35, 0.08);
+      --orange-border: rgba(238, 97, 35, 0.25);
+      --dark: #1a1a2e;
+      --text: #2d2d3f;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --border-focus: #ee6123;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.08);
+      --red: #ef4444;
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .nav-logo svg { height: 28px; width: auto; }
+
+    .nav-logo span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--orange-hover); }
+
+    .nav-tools {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-tool-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-tool-link:hover {
+      color: var(--orange);
+      background: var(--orange-light);
+    }
+
+    .nav-tool-link.active {
+      color: var(--orange);
+      background: var(--orange-light);
+    }
+
+    .nav-divider {
+      width: 1px;
+      height: 20px;
+      background: var(--border);
+      margin: 0 4px;
+    }
+
+    /* ─── CROSS-LINK ─────────────────────── */
+    .cross-link {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      text-align: center;
+    }
+
+    .cross-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      padding: 12px 24px;
+      border: 1.5px solid var(--orange-border);
+      border-radius: var(--radius);
+      transition: all 0.15s;
+    }
+
+    .cross-link a:hover {
+      background: var(--orange-light);
+      border-color: var(--orange);
+    }
+
+    /* ─── HERO ────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 60px 24px 40px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 520px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    /* ─── BUILDER CARD ────────────────────── */
+    .builder {
+      max-width: 720px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 32px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03);
+    }
+
+    .field {
+      margin-bottom: 22px;
+    }
+
+    .field:last-of-type {
+      margin-bottom: 0;
+    }
+
+    .field-header {
+      display: flex;
+      align-items: baseline;
+      gap: 6px;
+      margin-bottom: 6px;
+    }
+
+    .field label {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .required {
+      color: var(--red);
+      font-weight: 600;
+    }
+
+    .field .hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .field input:focus,
+    .field select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--orange-light);
+    }
+
+    .field input::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field input.error {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+    }
+
+    .error-msg {
+      font-size: 13px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    /* ─── OUTPUT SECTION ──────────────────── */
+    .output-section {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .output-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03);
+    }
+
+    .output-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .output-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .output-url-wrap {
+      padding: 20px 24px;
+      background: #f9fafb;
+    }
+
+    .output-url {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 14px;
+      color: var(--text);
+      word-break: break-all;
+      line-height: 1.7;
+      min-height: 42px;
+    }
+
+    .output-url .param-key {
+      color: var(--orange);
+      font-weight: 600;
+    }
+
+    .output-url .param-val {
+      color: #059669;
+    }
+
+    .output-url .base-url {
+      color: var(--text);
+    }
+
+    .output-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+    }
+
+    .output-actions {
+      padding: 16px 24px;
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      border-top: 1px solid var(--border);
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: white;
+    }
+
+    .btn-primary:hover { background: var(--orange-hover); }
+
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+    }
+
+    .btn-secondary:hover {
+      border-color: #d1d5db;
+      background: #f9fafb;
+    }
+
+    .btn-secondary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-success {
+      background: var(--success);
+      color: white;
+    }
+
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ─── UTM TABLE ───────────────────────── */
+    .param-table {
+      max-width: 720px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .param-table .card { padding: 0; overflow: hidden; }
+
+    .param-table-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .param-table-header h3 {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .param-table-header p {
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    table th {
+      text-align: left;
+      padding: 10px 24px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      background: #f9fafb;
+      border-bottom: 1px solid var(--border);
+    }
+
+    table td {
+      padding: 12px 24px;
+      font-size: 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    table tr:last-child td { border-bottom: none; }
+
+    table td:first-child {
+      font-family: 'SF Mono', 'Fira Code', monospace;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--orange);
+      white-space: nowrap;
+    }
+
+    table td:nth-child(2) { color: var(--text-secondary); }
+
+    /* ─── CTA BANNER ──────────────────────── */
+    .cta-banner {
+      max-width: 720px;
+      margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(238,97,35,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-card h2 {
+      font-size: 26px;
+      font-weight: 800;
+      color: white;
+      margin-bottom: 10px;
+      position: relative;
+    }
+
+    .cta-card p {
+      font-size: 16px;
+      color: rgba(255,255,255,0.7);
+      margin-bottom: 24px;
+      max-width: 440px;
+      margin-left: auto;
+      margin-right: auto;
+      position: relative;
+    }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+      position: relative;
+    }
+
+    .cta-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+    .cta-features {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .cta-features span {
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .cta-features span::before {
+      content: '✓';
+      color: var(--success);
+      font-weight: 700;
+    }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer a {
+      color: var(--text-secondary);
+      text-decoration: none;
+    }
+
+    footer a:hover { color: var(--orange); }
+
+    /* ─── RESPONSIVE ──────────────────────── */
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 16px; }
+      .card { padding: 24px 20px; }
+      .output-actions { flex-direction: column; }
+      .btn { width: 100%; justify-content: center; }
+      .cta-card { padding: 32px 24px; }
+      .cta-card h2 { font-size: 22px; }
+      .cta-features { gap: 16px; }
+      nav { padding: 0 16px; }
+      .nav-tool-link { font-size: 12px; padding: 5px 8px; }
+      .nav-cta { padding: 7px 14px; font-size: 13px; }
+      table th, table td { padding: 10px 16px; }
+    }
+
+    /* ─── ANIMATIONS ──────────────────────── */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── SHORT URL RESULT ───────────────── */
+    .short-result {
+      padding: 16px 24px;
+      border-top: 1px solid var(--border);
+      background: linear-gradient(135deg, rgba(238,97,35,0.03) 0%, rgba(16,185,129,0.03) 100%);
+      animation: fadeIn 0.3s ease-out both;
+      display: none;
+    }
+
+    .short-result.visible {
+      display: block;
+    }
+
+    .short-result-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    .short-result-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .short-url-display {
+      flex: 1;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--orange);
+      padding: 12px 16px;
+      background: var(--white);
+      border: 1.5px solid var(--orange-border);
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: border-color 0.15s;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .short-url-display:hover {
+      border-color: var(--orange);
+    }
+
+    .short-result-row .btn {
+      flex-shrink: 0;
+    }
+
+    .short-cta {
+      margin-top: 12px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 13px;
+      color: var(--text-muted);
+    }
+
+    .short-cta a {
+      color: var(--orange);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .short-cta a:hover {
+      text-decoration: underline;
+    }
+
+    /* spinner */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo">
+      <svg viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <text x="0" y="24" font-family="Inter, sans-serif" font-weight="800" font-size="26" fill="#ee6123">bit.ly</text>
+      </svg>
+      <span>Free Tools</span>
+    </a>
+    <div class="nav-tools">
+      <a href="/" class="nav-tool-link active">UTM Builder</a>
+      <a href="/qr-generator/" class="nav-tool-link">QR Generator</a>
+      <a href="/link-in-bio/" class="nav-tool-link">Link-in-Bio</a>
+      <a href="/digital-business-card/" class="nav-tool-link">Business Card</a>
+      <a href="/digital-product-passport/" class="nav-tool-link">Product Passport</a>
+      <a href="/url-shortener/" class="nav-tool-link">URL Shortener</a>
+      <a href="/link-checker/" class="nav-tool-link">Link Checker</a>
+      <div class="nav-divider"></div>
+      <a href="https://bitly.com/pages/pricing" class="nav-cta">Sign Up Free</a>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <h1>Campaign URL Builder</h1>
+    <p>Add UTM parameters to your URLs and track the effectiveness of your marketing campaigns in Google Analytics.</p>
+  </section>
+
+  <!-- BUILDER FORM (static HTML — never re-rendered) -->
+  <section class="builder">
+    <div class="card">
+
+      <div class="field">
+        <div class="field-header">
+          <label for="url">Website URL <span class="required">*</span></label>
+        </div>
+        <p class="hint">The full URL of the page you want to link to</p>
+        <input id="url" type="text" placeholder="https://example.com/page" />
+        <p id="url-error" class="error-msg">Please enter a valid URL (e.g. https://example.com)</p>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="source">Campaign Source <span class="required">*</span></label>
+        </div>
+        <p class="hint">Identifies which site sent the traffic (e.g. google, newsletter, facebook)</p>
+        <input id="source" type="text" list="source-list" placeholder="e.g. google, newsletter, facebook" />
+        <datalist id="source-list">
+          <option value="google">
+          <option value="facebook">
+          <option value="twitter">
+          <option value="linkedin">
+          <option value="instagram">
+          <option value="email">
+          <option value="newsletter">
+          <option value="tiktok">
+          <option value="youtube">
+          <option value="bing">
+          <option value="reddit">
+        </datalist>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="medium">Campaign Medium <span class="required">*</span></label>
+        </div>
+        <p class="hint">The marketing medium (e.g. cpc, social, email, banner)</p>
+        <input id="medium" type="text" list="medium-list" placeholder="e.g. cpc, social, email" />
+        <datalist id="medium-list">
+          <option value="cpc">cpc (paid search)</option>
+          <option value="organic">
+          <option value="social">
+          <option value="email">
+          <option value="referral">
+          <option value="display">
+          <option value="affiliate">
+          <option value="video">
+          <option value="paid_social">
+        </datalist>
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="campaign">Campaign Name <span class="required">*</span></label>
+        </div>
+        <p class="hint">The specific campaign name, slogan, or promo code</p>
+        <input id="campaign" type="text" placeholder="e.g. spring_sale, product_launch" />
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="term">Campaign Term</label>
+        </div>
+        <p class="hint">Paid search keywords (optional)</p>
+        <input id="term" type="text" placeholder="e.g. running+shoes" />
+      </div>
+
+      <div class="field">
+        <div class="field-header">
+          <label for="content">Campaign Content</label>
+        </div>
+        <p class="hint">Differentiate ads or links pointing to the same URL (optional)</p>
+        <input id="content" type="text" placeholder="e.g. logo_link, text_link, blue_banner" />
+      </div>
+
+    </div>
+  </section>
+
+  <!-- OUTPUT (only this section gets updated by JS) -->
+  <section class="output-section">
+    <div class="output-card">
+      <div class="output-header">
+        <h3>Generated Campaign URL</h3>
+        <span id="output-meta" style="font-size:12px;font-weight:600;color:var(--text-muted);"></span>
+      </div>
+      <div class="output-url-wrap">
+        <div id="output-url" class="output-url">
+          <span class="output-placeholder">Fill in the fields above to generate your campaign URL</span>
+        </div>
+      </div>
+      <div class="output-actions">
+        <button id="btn-copy" class="btn btn-primary" onclick="copyUrl()" disabled>
+          <svg id="icon-copy" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+          </svg>
+          <span id="btn-copy-text">Copy URL</span>
+        </button>
+        <button id="btn-shorten" class="btn btn-secondary" onclick="shortenUrl()" disabled>
+          <svg id="icon-shorten" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.102 1.101" />
+          </svg>
+          <span id="btn-shorten-text">Shorten with Bitly</span>
+        </button>
+        <button class="btn btn-secondary" onclick="resetForm()">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          Reset
+        </button>
+      </div>
+      <div id="short-result" class="short-result">
+        <div class="short-result-label">Shortened URL</div>
+        <div class="short-result-row">
+          <div id="short-url-display" class="short-url-display" onclick="copyShortUrl()" title="Click to copy"></div>
+          <button id="btn-copy-short" class="btn btn-primary" onclick="copyShortUrl()">
+            <svg id="icon-copy-short" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/>
+            </svg>
+            <span id="btn-copy-short-text">Copy</span>
+          </button>
+        </div>
+        <div class="short-cta">
+          <svg fill="none" viewBox="0 0 16 16" stroke="var(--text-muted)" stroke-width="1.5" width="14" height="14">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 1v14M1 8h14" />
+          </svg>
+          <a href="https://bitly.com/pages/pricing">Sign up free</a> to track clicks, customize your short link, and get QR codes
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- UTM REFERENCE TABLE -->
+  <section class="param-table">
+    <div class="card" style="padding:0;overflow:hidden;">
+      <div class="param-table-header">
+        <h3>UTM Parameter Reference</h3>
+        <p>Standard UTM parameters recognized by Google Analytics</p>
+      </div>
+      <table>
+        <thead>
+          <tr>
+            <th>Parameter</th>
+            <th>Purpose</th>
+            <th>Example</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>utm_source</td><td>Identifies the traffic source</td><td>google, newsletter</td></tr>
+          <tr><td>utm_medium</td><td>Marketing medium or channel</td><td>cpc, email, social</td></tr>
+          <tr><td>utm_campaign</td><td>Specific campaign identifier</td><td>spring_sale</td></tr>
+          <tr><td>utm_term</td><td>Paid search keywords</td><td>running+shoes</td></tr>
+          <tr><td>utm_content</td><td>Differentiates similar content/links</td><td>header_cta</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-card">
+      <h2>Do more with your links</h2>
+      <p>Shorten, track, and optimize every link with Bitly. See real-time click data, geographic insights, and referral sources.</p>
+      <a href="https://bitly.com/pages/pricing" class="cta-btn">
+        Get Started Free
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="18" height="18">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+        </svg>
+      </a>
+      <div class="cta-features">
+        <span>Free forever plan</span>
+        <span>Link analytics</span>
+        <span>Custom short links</span>
+        <span>QR Codes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS-LINK -->
+  <section class="cross-link">
+    <a href="/qr-generator/">
+      Also try: QR Code Generator
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </a>
+    <a href="/link-in-bio/">
+      Also try: Link-in-Bio Builder
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+      </svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>A free tool by <a href="https://bitly.com">Bitly</a> · UTM Builder · <a href="/qr-generator/">QR Generator</a> · <a href="/link-in-bio/">Link-in-Bio</a> · <a href="/digital-business-card/">Business Card</a> · <a href="/digital-product-passport/">Product Passport</a> · <a href="/url-shortener/">URL Shortener</a> · <a href="/link-checker/">Link Checker</a></p>
+  </footer>
+
+  <script>
+    // ─── REFS ──────────────────────────────────
+    const $url = document.getElementById('url');
+    const $source = document.getElementById('source');
+    const $medium = document.getElementById('medium');
+    const $campaign = document.getElementById('campaign');
+    const $term = document.getElementById('term');
+    const $content = document.getElementById('content');
+    const $urlError = document.getElementById('url-error');
+    const $outputUrl = document.getElementById('output-url');
+    const $outputMeta = document.getElementById('output-meta');
+    const $btnCopy = document.getElementById('btn-copy');
+    const $btnCopyText = document.getElementById('btn-copy-text');
+    const $btnShorten = document.getElementById('btn-shorten');
+    const $btnShortenText = document.getElementById('btn-shorten-text');
+    const $iconShorten = document.getElementById('icon-shorten');
+    const $shortResult = document.getElementById('short-result');
+    const $shortUrlDisplay = document.getElementById('short-url-display');
+    const $btnCopyShort = document.getElementById('btn-copy-short');
+    const $btnCopyShortText = document.getElementById('btn-copy-short-text');
+
+    let shortUrl = null;
+    let shortening = false;
+    let urlTouched = false;
+
+    // ─── URL VALIDATION ──────────────────────
+    function isValidUrl(str) {
+      if (!str) return false;
+      try {
+        const url = new URL(str.startsWith('http') ? str : 'https://' + str);
+        return url.hostname.includes('.');
+      } catch {
+        return false;
+      }
+    }
+
+    function normalizeUrl(str) {
+      if (!str) return '';
+      return str.startsWith('http') ? str : 'https://' + str;
+    }
+
+    // ─── BUILD UTM URL ───────────────────────
+    function buildUrl() {
+      if (!isValidUrl($url.value)) return null;
+
+      let base;
+      try {
+        base = new URL(normalizeUrl($url.value));
+      } catch {
+        return null;
+      }
+
+      const params = [
+        ['utm_source', $source.value],
+        ['utm_medium', $medium.value],
+        ['utm_campaign', $campaign.value],
+        ['utm_term', $term.value],
+        ['utm_content', $content.value],
+      ];
+
+      params.forEach(([key, val]) => {
+        if (val.trim()) {
+          base.searchParams.set(key, val.trim());
+        }
+      });
+
+      return base.toString();
+    }
+
+    // ─── ESCAPE HTML ─────────────────────────
+    function escHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    // ─── UPDATE OUTPUT (called on every input) ─
+    function updateOutput() {
+      const generatedUrl = buildUrl();
+      const urlVal = $url.value;
+      const urlError = urlTouched && urlVal && !isValidUrl(urlVal);
+
+      // URL error state
+      if (urlError) {
+        $url.classList.add('error');
+        $urlError.classList.add('visible');
+      } else {
+        $url.classList.remove('error');
+        $urlError.classList.remove('visible');
+      }
+
+      // Output URL display
+      if (generatedUrl) {
+        try {
+          const parsed = new URL(generatedUrl);
+          const base = parsed.origin + parsed.pathname;
+          let html = '<span class="base-url">' + escHtml(base) + '</span>';
+          const entries = [...parsed.searchParams.entries()];
+          entries.forEach(([key, val], i) => {
+            html += (i === 0 ? '?' : '&');
+            html += '<span class="param-key">' + escHtml(key) + '</span>';
+            html += '=<span class="param-val">' + escHtml(val) + '</span>';
+          });
+          $outputUrl.innerHTML = html;
+        } catch {
+          $outputUrl.textContent = generatedUrl;
+        }
+        $outputMeta.textContent = generatedUrl.length + ' chars';
+        $outputMeta.style.color = 'var(--text-muted)';
+        $btnCopy.disabled = false;
+        $btnShorten.disabled = shortening;
+      } else {
+        $outputUrl.innerHTML = '<span class="output-placeholder">Fill in the fields above to generate your campaign URL</span>';
+        $outputMeta.textContent = '';
+        $btnCopy.disabled = true;
+        $btnShorten.disabled = true;
+      }
+
+      // Clear short URL if inputs changed
+      if (shortUrl) {
+        // keep it visible, user might still want to copy
+      }
+    }
+
+    // ─── COPY URL ────────────────────────────
+    function copyUrl() {
+      const url = buildUrl();
+      if (!url) return;
+      navigator.clipboard.writeText(url).then(() => {
+        $btnCopyText.textContent = 'Copied!';
+        $btnCopy.classList.remove('btn-primary');
+        $btnCopy.classList.add('btn-success');
+        $outputMeta.textContent = '✓ Copied!';
+        $outputMeta.style.color = 'var(--success)';
+        setTimeout(() => {
+          $btnCopyText.textContent = 'Copy URL';
+          $btnCopy.classList.remove('btn-success');
+          $btnCopy.classList.add('btn-primary');
+          updateOutput();
+        }, 2000);
+      });
+    }
+
+    // ─── COPY SHORT URL ──────────────────────
+    function copyShortUrl() {
+      if (!shortUrl) return;
+      navigator.clipboard.writeText(shortUrl).then(() => {
+        $btnCopyShortText.textContent = 'Copied!';
+        $btnCopyShort.classList.remove('btn-primary');
+        $btnCopyShort.classList.add('btn-success');
+        setTimeout(() => {
+          $btnCopyShortText.textContent = 'Copy';
+          $btnCopyShort.classList.remove('btn-success');
+          $btnCopyShort.classList.add('btn-primary');
+        }, 2000);
+      });
+    }
+
+    // ─── MOCK SHORTENER ──────────────────────
+    function generateShortCode() {
+      const chars = 'abcdefghijkmnpqrstuvwxyz23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let code = '';
+      for (let i = 0; i < 7; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    function shortenUrl() {
+      const url = buildUrl();
+      if (!url || shortening) return;
+
+      shortening = true;
+      shortUrl = null;
+      $shortResult.classList.remove('visible');
+      $btnShorten.disabled = true;
+      $btnShortenText.innerHTML = '<span class="spinner"></span> Shortening...';
+      $iconShorten.style.display = 'none';
+
+      setTimeout(() => {
+        shortening = false;
+        shortUrl = 'https://bit.ly/' + generateShortCode();
+
+        $shortUrlDisplay.textContent = shortUrl;
+        $shortResult.classList.add('visible');
+        $btnShortenText.textContent = 'Shorten Again';
+        $iconShorten.style.display = '';
+        $btnShorten.disabled = false;
+
+        // Reset copy button state
+        $btnCopyShortText.textContent = 'Copy';
+        $btnCopyShort.classList.remove('btn-success');
+        $btnCopyShort.classList.add('btn-primary');
+      }, 800 + Math.random() * 600);
+    }
+
+    // ─── RESET ───────────────────────────────
+    function resetForm() {
+      $url.value = '';
+      $source.value = '';
+      $medium.value = '';
+      $campaign.value = '';
+      $term.value = '';
+      $content.value = '';
+      urlTouched = false;
+      shortUrl = null;
+      shortening = false;
+      $shortResult.classList.remove('visible');
+      $btnShortenText.textContent = 'Shorten with Bitly';
+      $iconShorten.style.display = '';
+      updateOutput();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── EVENT LISTENERS ─────────────────────
+    const allInputs = [$url, $source, $medium, $campaign, $term, $content];
+    allInputs.forEach(input => {
+      input.addEventListener('input', updateOutput);
+    });
+
+    $url.addEventListener('blur', () => {
+      urlTouched = true;
+      updateOutput();
+    });
+
+    // ─── INIT ────────────────────────────────
+    updateOutput();
+  </script>
+
+</body>
+</html>

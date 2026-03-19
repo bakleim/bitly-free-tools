@@ -1,0 +1,1508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free India SMS-Compliant URL Shortener | Bitly</title>
+  <meta name="description" content="Shorten URLs for India SMS campaigns that comply with TRAI DLT regulations. Generate branded short links, preview SMS messages, and get DLT whitelisting guidance. Free tool, no signup." />
+  <meta name="keywords" content="URL shortener India, TRAI compliant short URL, DLT whitelisting, SMS URL shortener, branded short link India, TRAI SMS regulations, India SMS compliance" />
+  <meta property="og:title" content="Free India SMS-Compliant URL Shortener | Bitly" />
+  <meta property="og:description" content="Shorten URLs for India SMS campaigns that comply with TRAI DLT regulations. Free tool — no signup required." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #ee6123;
+      --orange-hover: #d4551d;
+      --orange-light: rgba(238, 97, 35, 0.08);
+      --orange-border: rgba(238, 97, 35, 0.25);
+      --dark: #1a1a2e;
+      --text: #2d2d3f;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --border-focus: #ee6123;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.08);
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --blue-light: rgba(59, 130, 246, 0.08);
+      --blue-border: rgba(59, 130, 246, 0.25);
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .nav-logo svg { height: 28px; width: auto; }
+
+    .nav-logo span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav-tools { display: flex; align-items: center; gap: 4px; }
+
+    .nav-tool-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-tool-link:hover { color: var(--orange); background: var(--orange-light); }
+    .nav-tool-link.active { color: var(--orange); background: var(--orange-light); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--orange-hover); }
+
+    /* ─── HERO ────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 48px 24px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── TWO-COLUMN BUILDER ─────────────── */
+    .builder-wrap {
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ─── CARDS ───────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03);
+      margin-bottom: 20px;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ─── FORM FIELDS ────────────────────── */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field .hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="url"],
+    .field input[type="number"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+      resize: vertical;
+    }
+
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--orange-light);
+    }
+
+    .field input::placeholder,
+    .field textarea::placeholder {
+      color: var(--text-muted);
+    }
+
+    .field input.error {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+    }
+
+    .error-msg {
+      font-size: 13px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .required { color: var(--red); font-weight: 600; }
+
+    .char-counter {
+      font-size: 12px;
+      color: var(--text-muted);
+      text-align: right;
+      margin-top: 4px;
+    }
+
+    .char-counter.warn { color: var(--orange); }
+    .char-counter.over { color: var(--red); }
+
+    /* ─── DOMAIN SELECT ──────────────────── */
+    .domain-row {
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .domain-row select { flex: 0 0 auto; width: auto; min-width: 160px; }
+    .domain-row input { flex: 1; }
+
+    .custom-domain-field {
+      display: none;
+      margin-top: 8px;
+    }
+
+    .custom-domain-field.visible { display: block; }
+
+    /* ─── COMPLIANCE INFO BOXES ──────────── */
+    .info-box {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .info-box:last-child { margin-bottom: 0; }
+
+    .info-box-blue {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: #1e40af;
+    }
+
+    .info-box-orange {
+      background: var(--orange-light);
+      border: 1px solid var(--orange-border);
+      color: #c2410c;
+    }
+
+    .info-box-green {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #065f46;
+    }
+
+    .info-box-red {
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      color: #991b1b;
+    }
+
+    .info-box strong { font-weight: 700; }
+
+    .info-box a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+    /* ─── CHECKLIST ───────────────────────── */
+    .checklist { list-style: none; padding: 0; }
+
+    .checklist li {
+      position: relative;
+      padding: 8px 0 8px 28px;
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+
+    .checklist li::before {
+      content: '';
+      position: absolute;
+      left: 0;
+      top: 11px;
+      width: 18px;
+      height: 18px;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+    }
+
+    .checklist li.checked::before {
+      background: var(--success);
+      border-color: var(--success);
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' fill='white' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z'/%3E%3C/svg%3E");
+      background-size: 12px;
+      background-position: center;
+      background-repeat: no-repeat;
+    }
+
+    .checklist li.checked { color: var(--text); }
+
+    /* ─── PREVIEW ─────────────────────────── */
+    .preview-card {
+      position: sticky;
+      top: 84px;
+    }
+
+    .preview-section { margin-bottom: 20px; }
+    .preview-section:last-child { margin-bottom: 0; }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* ─── URL PREVIEW ────────────────────── */
+    .url-preview-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      word-break: break-all;
+    }
+
+    .url-preview-original {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .url-preview-original .label {
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .url-preview-short {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .url-preview-short .label {
+      font-size: 13px;
+      font-weight: 600;
+      white-space: nowrap;
+      color: var(--text-secondary);
+    }
+
+    .url-preview-short-url {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--orange);
+    }
+
+    .url-placeholder {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 20px;
+    }
+
+    /* ─── SMS PREVIEW ────────────────────── */
+    .sms-frame {
+      background: #f0f0f0;
+      border-radius: 16px;
+      padding: 16px;
+      max-width: 320px;
+      margin: 0 auto;
+    }
+
+    .sms-header {
+      text-align: center;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .sms-bubble {
+      background: var(--white);
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 14px;
+      line-height: 1.6;
+      color: var(--text);
+      box-shadow: 0 1px 2px rgba(0,0,0,0.06);
+      word-break: break-word;
+    }
+
+    .sms-bubble .sms-url {
+      color: var(--blue);
+      text-decoration: underline;
+    }
+
+    .sms-bubble-placeholder {
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .sms-char-count {
+      text-align: right;
+      font-size: 11px;
+      color: var(--text-muted);
+      margin-top: 6px;
+    }
+
+    .sms-char-count.warn { color: var(--orange); }
+
+    /* ─── COMPLIANCE STATUS ──────────────── */
+    .compliance-status {
+      border-radius: var(--radius);
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+
+    .compliance-status-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .compliance-status-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .status-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-pass .status-icon { background: var(--success); }
+    .status-fail .status-icon { background: var(--red); }
+    .status-warn .status-icon { background: var(--orange); }
+
+    .status-pass { background: var(--success-bg); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .status-pass .compliance-status-header { color: #065f46; }
+
+    .status-fail { background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .status-fail .compliance-status-header { color: #991b1b; }
+
+    .status-warn { background: var(--orange-light); border: 1px solid var(--orange-border); }
+    .status-warn .compliance-status-header { color: #c2410c; }
+
+    /* ─── ACTIONS ─────────────────────────── */
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .actions-row .btn { flex: 1; justify-content: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+    }
+
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: #d1d5db; background: #f9fafb; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-success { background: var(--success); color: white; }
+
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ─── SHORTEN RESULT ─────────────────── */
+    .shorten-result {
+      display: none;
+      padding: 12px;
+      background: linear-gradient(135deg, rgba(238,97,35,0.03) 0%, rgba(16,185,129,0.03) 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      animation: fadeIn 0.3s ease-out both;
+    }
+
+    .shorten-result.visible { display: block; }
+
+    .shorten-result-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .shorten-result-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .shorten-result-url {
+      flex: 1;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--orange);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .shorten-copy-btn {
+      padding: 6px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      border: 1.5px solid var(--orange-border);
+      background: var(--white);
+      color: var(--orange);
+      transition: all 0.15s;
+    }
+
+    .shorten-copy-btn:hover { background: var(--orange-light); }
+
+    .shorten-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 8px;
+    }
+
+    .shorten-hint a { color: var(--orange); font-weight: 600; text-decoration: none; }
+    .shorten-hint a:hover { text-decoration: underline; }
+
+    /* ─── CTA BANNER ─────────────────────── */
+    .cta-banner {
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(238,97,35,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-card h2 { font-size: 26px; font-weight: 800; color: white; margin-bottom: 10px; position: relative; }
+    .cta-card p { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 24px; max-width: 440px; margin-left: auto; margin-right: auto; position: relative; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+      position: relative;
+    }
+
+    .cta-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+    .cta-features {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .cta-features span { font-size: 14px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 6px; }
+    .cta-features span::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+    /* ─── SEO CONTENT ────────────────────── */
+    .seo-content {
+      max-width: 1000px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .seo-content .card { padding: 0; overflow: hidden; }
+
+    .seo-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seo-header h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+
+    .seo-body { padding: 24px; }
+    .seo-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; margin-top: 20px; }
+    .seo-body h4:first-child { margin-top: 0; }
+    .seo-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ─── CROSS-LINK ─────────────────────── */
+    .cross-link {
+      max-width: 1000px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cross-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1.5px solid var(--orange-border);
+      border-radius: var(--radius);
+      transition: all 0.15s;
+    }
+
+    .cross-link a:hover { background: var(--orange-light); border-color: var(--orange); }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--orange); }
+
+    /* ─── SPINNER ─────────────────────────── */
+    .spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(0,0,0,0.1);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.6s linear infinite;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── DLT STEPS ──────────────────────── */
+    .dlt-steps {
+      counter-reset: step;
+    }
+
+    .dlt-step {
+      position: relative;
+      padding: 14px 14px 14px 44px;
+      margin-bottom: 8px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    .dlt-step::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 14px;
+      top: 14px;
+      width: 22px;
+      height: 22px;
+      background: var(--orange);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .dlt-step strong { color: var(--text); }
+
+    /* ─── TABS ────────────────────────────── */
+    .guide-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .guide-tab {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .guide-tab:hover { color: var(--text); }
+
+    .guide-tab.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .guide-panel {
+      display: none;
+    }
+
+    .guide-panel.active { display: block; }
+
+    /* ─── RESPONSIVE ─────────────────────── */
+    @media (max-width: 768px) {
+      .builder-wrap { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 16px; }
+      .card { padding: 24px 20px; }
+      .cta-card { padding: 32px 24px; }
+      .cta-card h2 { font-size: 22px; }
+      .cta-features { gap: 16px; }
+      nav { padding: 0 16px; }
+      .nav-tools { display: none; }
+      .domain-row { flex-direction: column; }
+      .domain-row select { width: 100%; min-width: unset; }
+      .sms-frame { max-width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <a href="/" class="nav-logo">
+        <svg viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="24" font-family="Inter, sans-serif" font-weight="800" font-size="26" fill="#ee6123">bit.ly</text>
+        </svg>
+        <span>Free Tools</span>
+      </a>
+      <div class="nav-tools">
+        <a href="/" class="nav-tool-link">UTM Builder</a>
+        <a href="/qr-generator/" class="nav-tool-link">QR Generator</a>
+        <a href="/link-in-bio/" class="nav-tool-link">Link-in-Bio</a>
+        <a href="/digital-business-card/" class="nav-tool-link">Business Card</a>
+        <a href="/digital-product-passport/" class="nav-tool-link">Product Passport</a>
+        <a href="/url-shortener/" class="nav-tool-link active">URL Shortener</a>
+        <a href="/link-checker/" class="nav-tool-link">Link Checker</a>
+      </div>
+    </div>
+    <a href="https://bitly.com/pages/pricing" class="nav-cta">Sign Up Free</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      TRAI DLT Compliant
+    </div>
+    <h1>India SMS URL Shortener</h1>
+    <p>Generate branded short URLs that comply with India's TRAI regulations for SMS campaigns. Get DLT whitelisting guidance and preview your message.</p>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="builder-wrap">
+
+    <!-- LEFT: FORM -->
+    <div>
+
+      <!-- URL & BRAND CARD -->
+      <div class="card">
+        <div class="card-title">Short Link</div>
+
+        <div class="field">
+          <label for="destination-url">Destination URL <span class="required">*</span></label>
+          <p class="hint">The long URL you want to shorten</p>
+          <input id="destination-url" type="url" placeholder="https://example.com/your-long-campaign-url" />
+          <div id="url-error" class="error-msg">Please enter a valid URL starting with http:// or https://</div>
+        </div>
+
+        <div class="field">
+          <label for="brand-name">Brand / Sender Name <span class="required">*</span></label>
+          <p class="hint">TRAI requires the brand name to be visible in short URLs sent via SMS</p>
+          <input id="brand-name" type="text" placeholder="e.g. MyBrand, Flipkart, HDFC" maxlength="20" />
+          <div id="brand-counter" class="char-counter">0/20</div>
+        </div>
+
+        <div class="field">
+          <label>Short Link Domain</label>
+          <p class="hint">Choose or enter the domain for your short link</p>
+          <div class="domain-row">
+            <select id="domain-select">
+              <option value="bit.ly">bit.ly</option>
+              <option value="custom">Custom domain...</option>
+            </select>
+            <input id="back-half" type="text" placeholder="custom-alias (optional)" maxlength="30" />
+          </div>
+          <div id="custom-domain-field" class="custom-domain-field">
+            <input id="custom-domain" type="text" placeholder="links.yourbrand.com" />
+          </div>
+        </div>
+      </div>
+
+      <!-- SMS MESSAGE CARD -->
+      <div class="card">
+        <div class="card-title">SMS Message (Optional)</div>
+
+        <div class="field">
+          <label for="sender-id">Sender ID / Header</label>
+          <p class="hint">Your registered DLT header (e.g. MYBRND)</p>
+          <input id="sender-id" type="text" placeholder="e.g. MYBRND" maxlength="6" style="text-transform: uppercase;" />
+        </div>
+
+        <div class="field">
+          <label for="sms-message">Message Template</label>
+          <p class="hint">Write your SMS message. Use <strong>{url}</strong> where the short link should appear.</p>
+          <textarea id="sms-message" rows="4" maxlength="480" placeholder="Dear Customer, check out our latest offers: {url} - Team MyBrand"></textarea>
+          <div id="sms-counter" class="char-counter">0/160 chars (1 SMS)</div>
+        </div>
+
+        <div class="field">
+          <label for="msg-type">Message Type</label>
+          <select id="msg-type">
+            <option value="P">Promotional (-P)</option>
+            <option value="S">Service / Transactional (-S)</option>
+            <option value="T">Transactional (-T)</option>
+            <option value="G">Government (-G)</option>
+          </select>
+          <p class="hint" style="margin-top:6px;">TRAI header suffix as per 2025 rules</p>
+        </div>
+      </div>
+
+      <!-- DLT COMPLIANCE GUIDE CARD -->
+      <div class="card">
+        <div class="card-title">DLT Compliance Guide</div>
+
+        <div class="guide-tabs">
+          <button class="guide-tab active" onclick="switchTab(this, 'tab-overview')">Overview</button>
+          <button class="guide-tab" onclick="switchTab(this, 'tab-steps')">Whitelisting Steps</button>
+          <button class="guide-tab" onclick="switchTab(this, 'tab-operators')">DLT Portals</button>
+        </div>
+
+        <div id="tab-overview" class="guide-panel active">
+          <div class="info-box info-box-blue">
+            <strong>What changed?</strong> As of October 1, 2024, TRAI mandates that all URLs in SMS messages must be whitelisted on DLT (Distributed Ledger Technology) platforms. Non-whitelisted URLs are blocked by telecom operators.
+          </div>
+          <div class="info-box info-box-orange">
+            <strong>Key rule for short URLs:</strong> "Senders shall not use any URL shortening service or short URLs unless the shortened URL clearly indicates that it has a relation with the Sender." Your brand name must be visible in any short URL.
+          </div>
+          <div class="info-box info-box-green">
+            <strong>This tool helps you:</strong> Generate branded short links where your brand/sender identity is clearly visible, complying with TRAI's transparency requirement. You still need to whitelist the generated URL on your DLT portal.
+          </div>
+        </div>
+
+        <div id="tab-steps" class="guide-panel">
+          <div class="dlt-steps">
+            <div class="dlt-step"><strong>Register on a DLT platform</strong> if you haven't already. Choose your telecom operator's portal (Jio, Airtel, Vodafone-Idea, BSNL, MTNL, or Tata Tele).</div>
+            <div class="dlt-step"><strong>Register your Header (Sender ID)</strong> on the DLT portal. This is the 6-character ID that appears as the SMS sender.</div>
+            <div class="dlt-step"><strong>Create your branded short URL</strong> using this tool. Make sure the brand name is visible in the shortened link.</div>
+            <div class="dlt-step"><strong>Whitelist the short URL domain</strong> (e.g., bit.ly) on your DLT portal under the URL whitelisting section. Link it to your Sender ID.</div>
+            <div class="dlt-step"><strong>Register the SMS template</strong> containing the short URL on the DLT portal. The URL in the template must match the whitelisted domain.</div>
+            <div class="dlt-step"><strong>Wait for approval</strong> from the DLT platform (usually 24-48 hours). Only then send SMS with the whitelisted URL.</div>
+          </div>
+        </div>
+
+        <div id="tab-operators" class="guide-panel">
+          <div class="dlt-step"><strong>Jio DLT</strong> &mdash; trueconnect.jio.com (Jio Trueconnect portal)</div>
+          <div class="dlt-step"><strong>Airtel DLT</strong> &mdash; www.aborneobulksms.com (Airtel DLT portal)</div>
+          <div class="dlt-step"><strong>Vodafone-Idea (Vi)</strong> &mdash; vilpower.in (Vi DLT registration)</div>
+          <div class="dlt-step"><strong>BSNL DLT</strong> &mdash; www.ucc-bsnl.co.in (BSNL UCC portal)</div>
+          <div class="dlt-step"><strong>MTNL DLT</strong> &mdash; www.ucc-mtnl.in (MTNL UCC portal)</div>
+          <div class="dlt-step"><strong>Tata Teleservices</strong> &mdash; telemarketer.tatateleservices.com</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: PREVIEW -->
+    <div class="card preview-card">
+      <div class="card-title">Preview</div>
+
+      <!-- Short URL Preview -->
+      <div class="preview-section">
+        <div class="preview-label">Generated Short URL</div>
+        <div id="url-preview-box" class="url-preview-box">
+          <div id="url-placeholder" class="url-placeholder">Enter a destination URL and brand name to generate your short link</div>
+          <div id="url-preview-content" style="display:none;">
+            <div class="url-preview-original">
+              <span class="label">Long:</span>
+              <span id="url-preview-long"></span>
+            </div>
+            <div class="url-preview-short">
+              <span class="label">Short:</span>
+              <span id="url-preview-short-url" class="url-preview-short-url"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Compliance Status -->
+      <div class="preview-section">
+        <div class="preview-label">TRAI Compliance Check</div>
+        <div id="compliance-checks"></div>
+      </div>
+
+      <!-- SMS Preview -->
+      <div class="preview-section">
+        <div class="preview-label">SMS Preview</div>
+        <div class="sms-frame">
+          <div id="sms-sender-header" class="sms-header">SMS Message</div>
+          <div id="sms-bubble" class="sms-bubble">
+            <span class="sms-bubble-placeholder">Write an SMS template to see it here</span>
+          </div>
+          <div id="sms-char-display" class="sms-char-count"></div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <div class="actions-row">
+          <button id="btn-copy-url" class="btn btn-primary" onclick="copyShortUrl()" disabled>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span id="btn-copy-url-text">Copy Short URL</span>
+          </button>
+          <button id="btn-copy-sms" class="btn btn-secondary" onclick="copySmsMessage()" disabled>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/></svg>
+            Copy SMS
+          </button>
+        </div>
+        <button id="btn-shorten" class="btn btn-secondary" onclick="shortenUrl()" disabled style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.102 1.101"/></svg>
+          <span id="btn-shorten-text">Shorten with Bitly</span>
+        </button>
+        <div id="shorten-result" class="shorten-result">
+          <div class="shorten-result-label">Bitly Short URL</div>
+          <div class="shorten-result-row">
+            <span id="shorten-result-url" class="shorten-result-url"></span>
+            <button id="shorten-copy-btn" class="shorten-copy-btn" onclick="copyBitlyUrl()">Copy</button>
+          </div>
+          <p class="shorten-hint"><a href="https://bitly.com/pages/pricing">Sign up free</a> to get custom branded short domains for DLT whitelisting</p>
+        </div>
+        <button class="btn btn-secondary" onclick="resetForm()" style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-card">
+      <h2>Get a branded short domain for DLT</h2>
+      <p>With Bitly, you can use a custom branded domain (like links.yourbrand.com) that's easy to whitelist and instantly recognizable in SMS.</p>
+      <a href="https://bitly.com/pages/pricing" class="cta-btn">
+        Get Started Free
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <div class="cta-features">
+        <span>Custom branded domains</span>
+        <span>Link analytics</span>
+        <span>DLT-friendly short links</span>
+        <span>QR Codes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO CONTENT -->
+  <section class="seo-content">
+    <div class="card">
+      <div class="seo-header"><h3>India SMS URL Regulations &amp; TRAI Compliance</h3></div>
+      <div class="seo-body">
+        <h4>What are TRAI's URL rules for SMS?</h4>
+        <p>India's Telecom Regulatory Authority (TRAI) introduced mandatory URL whitelisting for all commercial SMS messages, effective October 1, 2024. Under these rules, every URL, APK link, or OTT link included in an SMS must be registered and whitelisted on a DLT (Distributed Ledger Technology) platform before being sent. Messages containing non-whitelisted URLs are automatically blocked by telecom operators, resulting in undelivered campaigns.</p>
+
+        <h4>Why must short URLs show the brand name?</h4>
+        <p>TRAI specifically addressed URL shorteners in their regulation: senders cannot use any URL shortening service unless the shortened URL clearly indicates a relationship with the sender. This means generic short URLs without brand identification will be blocked. The rule exists to protect consumers from phishing attacks and fraudulent links disguised behind anonymous short URLs. By requiring brand visibility, recipients can immediately identify the sender before clicking.</p>
+
+        <h4>What is DLT and how does whitelisting work?</h4>
+        <p>DLT (Distributed Ledger Technology) is the blockchain-based platform mandated by TRAI for registering all commercial SMS communication in India. Businesses must register their sender IDs (headers), SMS templates, and now URLs/short link domains on a DLT portal operated by their telecom provider. Each short link domain must be individually whitelisted against each sender ID. The whitelisting process typically takes 24-48 hours for approval.</p>
+
+        <h4>2025 updates: Header suffixes and variable tagging</h4>
+        <p>Starting 2025, TRAI requires header suffixes to indicate message type: -P for promotional, -S for service, -T for transactional, and -G for government messages. Additionally, variable pre-tagging requirements are being phased in from January 2026, adding another layer of compliance. This tool helps you prepare short URLs and SMS templates that account for these evolving requirements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS-LINKS -->
+  <section class="cross-link">
+    <a href="/qr-generator/">
+      Also try: QR Code Generator
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+    <a href="/">
+      Also try: UTM Builder
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>A free tool by <a href="https://bitly.com">Bitly</a> · <a href="/">UTM Builder</a> · <a href="/qr-generator/">QR Generator</a> · <a href="/link-in-bio/">Link-in-Bio</a> · <a href="/digital-business-card/">Business Card</a> · <a href="/digital-product-passport/">Product Passport</a> · URL Shortener · <a href="/link-checker/">Link Checker</a></p>
+  </footer>
+
+  <script>
+    // ─── STATE ──────────────────────────────
+    const state = {
+      destinationUrl: '',
+      brandName: '',
+      domain: 'bit.ly',
+      customDomain: '',
+      backHalf: '',
+      senderId: '',
+      smsMessage: '',
+      msgType: 'P'
+    };
+
+    let shortUrl = null;
+    let bitlyShortUrl = null;
+    let shortening = false;
+    let debounceTimer = null;
+
+    // ─── REFS ───────────────────────────────
+    const $destUrl = document.getElementById('destination-url');
+    const $brandName = document.getElementById('brand-name');
+    const $domainSelect = document.getElementById('domain-select');
+    const $customDomain = document.getElementById('custom-domain');
+    const $customDomainField = document.getElementById('custom-domain-field');
+    const $backHalf = document.getElementById('back-half');
+    const $senderId = document.getElementById('sender-id');
+    const $smsMessage = document.getElementById('sms-message');
+    const $brandCounter = document.getElementById('brand-counter');
+    const $smsCounter = document.getElementById('sms-counter');
+    const $msgType = document.getElementById('msg-type');
+
+    const $urlPlaceholder = document.getElementById('url-placeholder');
+    const $urlPreviewContent = document.getElementById('url-preview-content');
+    const $urlPreviewLong = document.getElementById('url-preview-long');
+    const $urlPreviewShortUrl = document.getElementById('url-preview-short-url');
+    const $complianceChecks = document.getElementById('compliance-checks');
+    const $smsBubble = document.getElementById('sms-bubble');
+    const $smsSenderHeader = document.getElementById('sms-sender-header');
+    const $smsCharDisplay = document.getElementById('sms-char-display');
+
+    const $btnCopyUrl = document.getElementById('btn-copy-url');
+    const $btnCopySms = document.getElementById('btn-copy-sms');
+    const $btnShorten = document.getElementById('btn-shorten');
+
+    // ─── HELPERS ────────────────────────────
+    function escHtml(str) {
+      const d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function isValidUrl(str) {
+      try { const u = new URL(str); return u.protocol === 'http:' || u.protocol === 'https:'; }
+      catch { return false; }
+    }
+
+    function sanitizeBrand(str) {
+      return str.replace(/[^a-zA-Z0-9]/g, '').toLowerCase();
+    }
+
+    function generateShortCode() {
+      const chars = 'abcdefghijkmnpqrstuvwxyz23456789';
+      let code = '';
+      for (let i = 0; i < 5; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      return code;
+    }
+
+    // ─── DEBOUNCE ───────────────────────────
+    function debouncedUpdate() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(updatePreview, 150);
+    }
+
+    // ─── INPUT LISTENERS ────────────────────
+    $destUrl.addEventListener('input', () => {
+      state.destinationUrl = $destUrl.value.trim();
+      const $err = document.getElementById('url-error');
+      if (state.destinationUrl && !isValidUrl(state.destinationUrl)) {
+        $destUrl.classList.add('error');
+        $err.classList.add('visible');
+      } else {
+        $destUrl.classList.remove('error');
+        $err.classList.remove('visible');
+      }
+      debouncedUpdate();
+    });
+
+    $brandName.addEventListener('input', () => {
+      state.brandName = $brandName.value;
+      $brandCounter.textContent = state.brandName.length + '/20';
+      $brandCounter.className = 'char-counter' + (state.brandName.length >= 18 ? ' warn' : '') + (state.brandName.length >= 20 ? ' over' : '');
+      debouncedUpdate();
+    });
+
+    $domainSelect.addEventListener('change', () => {
+      if ($domainSelect.value === 'custom') {
+        state.domain = '';
+        $customDomainField.classList.add('visible');
+        $customDomain.focus();
+      } else {
+        state.domain = $domainSelect.value;
+        $customDomainField.classList.remove('visible');
+      }
+      debouncedUpdate();
+    });
+
+    $customDomain.addEventListener('input', () => {
+      state.customDomain = $customDomain.value.trim();
+      if ($domainSelect.value === 'custom') {
+        state.domain = state.customDomain;
+      }
+      debouncedUpdate();
+    });
+
+    $backHalf.addEventListener('input', () => {
+      state.backHalf = $backHalf.value.replace(/[^a-zA-Z0-9_-]/g, '');
+      $backHalf.value = state.backHalf;
+      debouncedUpdate();
+    });
+
+    $senderId.addEventListener('input', () => {
+      state.senderId = $senderId.value.toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 6);
+      $senderId.value = state.senderId;
+      debouncedUpdate();
+    });
+
+    $smsMessage.addEventListener('input', () => {
+      state.smsMessage = $smsMessage.value;
+      updateSmsCounter();
+      debouncedUpdate();
+    });
+
+    $msgType.addEventListener('change', () => {
+      state.msgType = $msgType.value;
+      debouncedUpdate();
+    });
+
+    // ─── SMS COUNTER ────────────────────────
+    function updateSmsCounter() {
+      const resolved = resolvedSmsText();
+      const len = resolved.length;
+      const segments = len <= 160 ? 1 : Math.ceil(len / 153);
+      const label = segments === 1 ? '1 SMS' : segments + ' SMS segments';
+      $smsCounter.textContent = len + '/160 chars (' + label + ')';
+      $smsCounter.className = 'sms-char-count' + (segments > 1 ? ' warn' : '');
+    }
+
+    function resolvedSmsText() {
+      const url = getGeneratedShortUrl();
+      return state.smsMessage.replace(/\{url\}/gi, url || '{url}');
+    }
+
+    // ─── SHORT URL GENERATION ───────────────
+    function getGeneratedShortUrl() {
+      const brand = sanitizeBrand(state.brandName);
+      const domain = state.domain || 'bit.ly';
+      if (!brand) return '';
+      const alias = state.backHalf || (brand + '-' + generateSeed());
+      return 'https://' + domain + '/' + brand + '-' + (state.backHalf || 'offer');
+    }
+
+    // Deterministic seed based on brand + url for stable preview
+    let lastSeed = '';
+    function generateSeed() {
+      const src = state.destinationUrl + state.brandName;
+      let hash = 0;
+      for (let i = 0; i < src.length; i++) {
+        hash = ((hash << 5) - hash) + src.charCodeAt(i);
+        hash |= 0;
+      }
+      return Math.abs(hash).toString(36).slice(0, 4);
+    }
+
+    function getShortUrlForPreview() {
+      const brand = sanitizeBrand(state.brandName);
+      const domain = state.domain || 'bit.ly';
+      if (!brand || !state.destinationUrl || !isValidUrl(state.destinationUrl)) return '';
+      const backHalf = state.backHalf ? (brand + '-' + state.backHalf) : (brand + '-' + generateSeed());
+      return 'https://' + domain + '/' + backHalf;
+    }
+
+    // ─── PREVIEW RENDER ─────────────────────
+    function updatePreview() {
+      const shortLink = getShortUrlForPreview();
+      const hasUrl = state.destinationUrl && isValidUrl(state.destinationUrl);
+      const hasBrand = sanitizeBrand(state.brandName).length > 0;
+
+      // URL preview
+      if (shortLink) {
+        $urlPlaceholder.style.display = 'none';
+        $urlPreviewContent.style.display = 'block';
+        $urlPreviewLong.textContent = state.destinationUrl.length > 60
+          ? state.destinationUrl.slice(0, 57) + '...'
+          : state.destinationUrl;
+        $urlPreviewShortUrl.textContent = shortLink.replace('https://', '');
+      } else {
+        $urlPlaceholder.style.display = 'block';
+        $urlPreviewContent.style.display = 'none';
+      }
+
+      // Compliance checks
+      updateComplianceChecks(hasUrl, hasBrand, shortLink);
+
+      // SMS preview
+      updateSmsPreview(shortLink);
+
+      // Enable/disable buttons
+      const canCopy = !!shortLink;
+      $btnCopyUrl.disabled = !canCopy;
+      $btnCopySms.disabled = !state.smsMessage || !shortLink;
+      $btnShorten.disabled = !hasUrl || shortening;
+    }
+
+    // ─── COMPLIANCE CHECKS ──────────────────
+    function updateComplianceChecks(hasUrl, hasBrand, shortLink) {
+      const brand = sanitizeBrand(state.brandName);
+      let html = '';
+
+      // Check 1: Brand visible in URL
+      if (hasBrand && shortLink && shortLink.includes(brand)) {
+        html += '<div class="compliance-status status-pass"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 16 16" width="12" height="12"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg></span>Brand visible in short URL</div><div class="compliance-status-body">"' + escHtml(brand) + '" is visible in the link, meeting TRAI transparency requirements.</div></div>';
+      } else if (!hasBrand) {
+        html += '<div class="compliance-status status-fail"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M6 18L18 6M6 6l12 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>Brand name required</div><div class="compliance-status-body">TRAI requires that shortened URLs clearly indicate the sender\'s brand.</div></div>';
+      }
+
+      // Check 2: URL format valid
+      if (hasUrl) {
+        html += '<div class="compliance-status status-pass"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 16 16" width="12" height="12"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg></span>Valid destination URL</div><div class="compliance-status-body">URL format is valid and can be shortened.</div></div>';
+      } else if (state.destinationUrl) {
+        html += '<div class="compliance-status status-fail"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M6 18L18 6M6 6l12 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg></span>Invalid URL format</div><div class="compliance-status-body">Please enter a URL starting with http:// or https://</div></div>';
+      }
+
+      // Check 3: DLT whitelisting reminder
+      if (shortLink) {
+        html += '<div class="compliance-status status-warn"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M12 9v4m0 4h.01" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>DLT whitelisting required</div><div class="compliance-status-body">Remember to whitelist <strong>' + escHtml((state.domain || 'bit.ly')) + '</strong> on your DLT portal before sending SMS.</div></div>';
+      }
+
+      // Check 4: Sender ID
+      if (state.senderId && state.senderId.length === 6) {
+        html += '<div class="compliance-status status-pass"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 16 16" width="12" height="12"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg></span>Sender ID set (' + escHtml(state.senderId) + '-' + escHtml(state.msgType) + ')</div><div class="compliance-status-body">6-character header with message type suffix.</div></div>';
+      } else if (state.senderId) {
+        html += '<div class="compliance-status status-warn"><div class="compliance-status-header"><span class="status-icon"><svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M12 9v4m0 4h.01" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg></span>Sender ID incomplete</div><div class="compliance-status-body">Headers should be exactly 6 characters. Currently ' + state.senderId.length + '/6.</div></div>';
+      }
+
+      $complianceChecks.innerHTML = html || '<div style="font-size:13px;color:var(--text-muted);text-align:center;padding:16px;">Enter URL and brand name to see compliance checks</div>';
+    }
+
+    // ─── SMS PREVIEW ────────────────────────
+    function updateSmsPreview(shortLink) {
+      // Sender header
+      if (state.senderId) {
+        $smsSenderHeader.textContent = state.senderId + '-' + state.msgType;
+      } else {
+        $smsSenderHeader.textContent = 'SMS Message';
+      }
+
+      // Bubble
+      if (state.smsMessage) {
+        const displayUrl = shortLink ? shortLink.replace('https://', '') : '{url}';
+        const parts = state.smsMessage.split(/(\{url\})/gi);
+        let html = '';
+        parts.forEach(part => {
+          if (part.toLowerCase() === '{url}') {
+            html += '<span class="sms-url">' + escHtml(displayUrl) + '</span>';
+          } else {
+            html += escHtml(part);
+          }
+        });
+        $smsBubble.innerHTML = html;
+      } else {
+        $smsBubble.innerHTML = '<span class="sms-bubble-placeholder">Write an SMS template to see it here</span>';
+      }
+
+      // Char count below bubble
+      if (state.smsMessage) {
+        const resolved = resolvedSmsText().replace(/\{url\}/gi, shortLink ? shortLink.replace('https://', '') : '{url}');
+        const len = resolved.length;
+        const segments = len <= 160 ? 1 : Math.ceil(len / 153);
+        $smsCharDisplay.textContent = len + ' chars · ' + segments + (segments === 1 ? ' segment' : ' segments');
+        $smsCharDisplay.className = 'sms-char-count' + (segments > 1 ? ' warn' : '');
+      } else {
+        $smsCharDisplay.textContent = '';
+      }
+    }
+
+    // ─── GUIDE TABS ─────────────────────────
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.guide-tab').forEach(t => t.classList.remove('active'));
+      document.querySelectorAll('.guide-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    // ─── ACTIONS ────────────────────────────
+    function copyShortUrl() {
+      const url = getShortUrlForPreview();
+      if (!url) return;
+      navigator.clipboard.writeText(url).then(() => {
+        const $t = document.getElementById('btn-copy-url-text');
+        $t.textContent = 'Copied!';
+        $btnCopyUrl.classList.replace('btn-primary', 'btn-success');
+        setTimeout(() => { $t.textContent = 'Copy Short URL'; $btnCopyUrl.classList.replace('btn-success', 'btn-primary'); }, 2000);
+      });
+    }
+
+    function copySmsMessage() {
+      const shortLink = getShortUrlForPreview();
+      const displayUrl = shortLink ? shortLink.replace('https://', '') : '{url}';
+      const msg = state.smsMessage.replace(/\{url\}/gi, displayUrl);
+      if (!msg) return;
+      navigator.clipboard.writeText(msg).then(() => {
+        const $btn = $btnCopySms;
+        const origHtml = $btn.innerHTML;
+        $btn.innerHTML = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg> Copied!';
+        $btn.classList.replace('btn-secondary', 'btn-success');
+        setTimeout(() => { $btn.innerHTML = origHtml; $btn.classList.replace('btn-success', 'btn-secondary'); }, 2000);
+      });
+    }
+
+    // ─── MOCK SHORTENER ─────────────────────
+    function shortenUrl() {
+      if (shortening || !state.destinationUrl || !isValidUrl(state.destinationUrl)) return;
+      shortening = true;
+      $btnShorten.disabled = true;
+      document.getElementById('btn-shorten-text').innerHTML = '<span class="spinner"></span> Shortening...';
+
+      setTimeout(() => {
+        shortening = false;
+        const brand = sanitizeBrand(state.brandName);
+        const code = generateShortCode();
+        bitlyShortUrl = 'https://bit.ly/' + (brand ? brand + '-' : '') + code;
+        document.getElementById('shorten-result-url').textContent = bitlyShortUrl;
+        document.getElementById('shorten-result').classList.add('visible');
+        document.getElementById('btn-shorten-text').textContent = 'Shorten Again';
+        $btnShorten.disabled = false;
+      }, 800 + Math.random() * 600);
+    }
+
+    function copyBitlyUrl() {
+      if (!bitlyShortUrl) return;
+      navigator.clipboard.writeText(bitlyShortUrl).then(() => {
+        const btn = document.getElementById('shorten-copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    // ─── RESET ──────────────────────────────
+    function resetForm() {
+      state.destinationUrl = '';
+      state.brandName = '';
+      state.domain = 'bit.ly';
+      state.customDomain = '';
+      state.backHalf = '';
+      state.senderId = '';
+      state.smsMessage = '';
+      state.msgType = 'P';
+
+      $destUrl.value = '';
+      $destUrl.classList.remove('error');
+      document.getElementById('url-error').classList.remove('visible');
+      $brandName.value = '';
+      $brandCounter.textContent = '0/20';
+      $brandCounter.className = 'char-counter';
+      $domainSelect.value = 'bit.ly';
+      $customDomain.value = '';
+      $customDomainField.classList.remove('visible');
+      $backHalf.value = '';
+      $senderId.value = '';
+      $smsMessage.value = '';
+      $smsCounter.textContent = '0/160 chars (1 SMS)';
+      $smsCounter.className = 'sms-char-count';
+      $msgType.value = 'P';
+
+      shortUrl = null;
+      bitlyShortUrl = null;
+      shortening = false;
+      document.getElementById('shorten-result').classList.remove('visible');
+      document.getElementById('btn-shorten-text').textContent = 'Shorten with Bitly';
+
+      updatePreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── INIT ───────────────────────────────
+    updatePreview();
+  </script>
+
+</body>
+</html>

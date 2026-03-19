@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Digital Product Passport Builder — EU ESPR Compliant | Bitly</title>
+  <meta name="description" content="Create EU Digital Product Passport (DPP) pages compliant with ESPR Regulation (EU) 2024/1781. Free tool for manufacturers, brands, and importers. No signup required." />
+  <meta name="keywords" content="digital product passport, DPP, EU ESPR, product passport generator, EU regulation 2024/1781, sustainability passport, product transparency" />
+  <meta property="og:title" content="Free Digital Product Passport Builder | Bitly" />
+  <meta property="og:description" content="Create EU-compliant Digital Product Passport pages. Free tool — no signup required." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📋</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #ee6123;
+      --orange-hover: #d4551d;
+      --orange-light: rgba(238, 97, 35, 0.08);
+      --orange-border: rgba(238, 97, 35, 0.25);
+      --dark: #1a1a2e;
+      --text: #2d2d3f;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --border-focus: #ee6123;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.08);
+      --red: #ef4444;
+      --radius: 10px;
+      --radius-lg: 14px;
+      --green-dark: #065f46;
+      --green-light: #ecfdf5;
+      --green-border: #a7f3d0;
+    }
+
+    html { scroll-behavior: smooth; }
+    body { font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; -webkit-font-smoothing: antialiased; }
+
+    /* ─── NAV ─── */
+    nav { background: var(--white); border-bottom: 1px solid var(--border); padding: 0 24px; height: 60px; display: flex; align-items: center; justify-content: space-between; position: sticky; top: 0; z-index: 50; }
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+    .nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--dark); }
+    .nav-logo svg { height: 28px; width: auto; }
+    .nav-logo span { font-size: 13px; font-weight: 600; color: var(--text-secondary); padding-left: 10px; border-left: 1px solid var(--border); }
+    .nav-tools { display: flex; align-items: center; gap: 4px; }
+    .nav-tool-link { font-size: 13px; font-weight: 600; color: var(--text-secondary); text-decoration: none; padding: 6px 12px; border-radius: 6px; transition: color 0.15s, background 0.15s; }
+    .nav-tool-link:hover { color: var(--orange); background: var(--orange-light); }
+    .nav-tool-link.active { color: var(--orange); background: var(--orange-light); }
+    .nav-cta { background: var(--orange); color: white; border: none; border-radius: 8px; padding: 9px 20px; font-size: 14px; font-weight: 600; cursor: pointer; font-family: inherit; text-decoration: none; transition: background 0.15s; }
+    .nav-cta:hover { background: var(--orange-hover); }
+
+    /* ─── HERO ─── */
+    .hero { text-align: center; padding: 48px 24px 32px; max-width: 720px; margin: 0 auto; }
+    .hero h1 { font-size: 38px; font-weight: 800; line-height: 1.15; color: var(--dark); margin-bottom: 14px; letter-spacing: -0.02em; }
+    .hero p { font-size: 18px; color: var(--text-secondary); max-width: 580px; margin: 0 auto; line-height: 1.6; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-border); border-radius: 20px; font-size: 12px; font-weight: 700; margin-bottom: 16px; letter-spacing: 0.02em; }
+
+    /* ─── BUILDER ─── */
+    .builder-wrap { max-width: 1060px; margin: 0 auto 40px; padding: 0 24px; display: grid; grid-template-columns: 1fr 420px; gap: 24px; align-items: start; }
+    .card { background: var(--white); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 28px; box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03); margin-bottom: 20px; }
+    .card:last-child { margin-bottom: 0; }
+    .card-title { font-size: 13px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 16px; }
+
+    /* ─── FORM ─── */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+    .field label { display: block; font-size: 14px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .field .hint { font-size: 12px; color: var(--text-muted); margin-bottom: 6px; }
+    .field input[type="text"], .field input[type="url"], .field input[type="date"], .field textarea, .field select {
+      width: 100%; padding: 10px 14px; border: 1.5px solid var(--border); border-radius: var(--radius);
+      font-size: 15px; font-family: inherit; color: var(--text); background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s; outline: none; resize: vertical;
+    }
+    .field input:focus, .field textarea:focus, .field select:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--orange-light); }
+    .field input::placeholder, .field textarea::placeholder { color: var(--text-muted); }
+    .field select { cursor: pointer; }
+    .field-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+
+    /* File upload */
+    .file-upload-area { border: 2px dashed var(--border); border-radius: var(--radius); padding: 20px; text-align: center; cursor: pointer; transition: border-color 0.15s, background 0.15s; position: relative; }
+    .file-upload-area:hover { border-color: var(--orange-border); background: var(--orange-light); }
+    .file-upload-area.has-file { border-color: var(--success); border-style: solid; background: var(--success-bg); }
+    .file-upload-area input[type="file"] { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+    .file-upload-text { font-size: 13px; color: var(--text-secondary); }
+    .file-upload-text strong { color: var(--orange); }
+    .img-preview-row { display: none; align-items: center; gap: 12px; margin-top: 12px; padding: 10px 14px; background: #f9fafb; border-radius: var(--radius); }
+    .img-preview-row.visible { display: flex; }
+    .img-preview-thumb { width: 40px; height: 40px; border-radius: 6px; object-fit: cover; }
+    .img-preview-name { flex: 1; font-size: 13px; color: var(--text-secondary); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .img-remove-btn { font-size: 13px; font-weight: 600; color: var(--red); background: none; border: none; cursor: pointer; padding: 4px 8px; border-radius: 4px; font-family: inherit; }
+    .img-remove-btn:hover { background: rgba(239, 68, 68, 0.08); }
+
+    /* Dynamic cert items */
+    .cert-item { display: flex; gap: 8px; align-items: center; padding: 10px 14px; background: #f9fafb; border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 8px; animation: fadeIn 0.2s ease-out; }
+    .cert-item input { flex: 1; padding: 8px 12px; border: 1.5px solid var(--border); border-radius: var(--radius); font-size: 14px; font-family: inherit; color: var(--text); background: var(--white); outline: none; transition: border-color 0.15s, box-shadow 0.15s; min-width: 0; }
+    .cert-item input:focus { border-color: var(--border-focus); box-shadow: 0 0 0 3px var(--orange-light); }
+    .cert-item input::placeholder { color: var(--text-muted); }
+    .cert-delete-btn { background: none; border: none; color: var(--text-muted); cursor: pointer; padding: 6px; border-radius: 6px; transition: color 0.15s, background 0.15s; flex-shrink: 0; }
+    .cert-delete-btn:hover { color: var(--red); background: rgba(239, 68, 68, 0.08); }
+    .btn-add-cert { display: inline-flex; align-items: center; gap: 6px; padding: 8px 16px; border: 1.5px dashed var(--border); border-radius: var(--radius); background: none; color: var(--text-secondary); font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.15s; }
+    .btn-add-cert:hover { border-color: var(--orange); color: var(--orange); background: var(--orange-light); }
+
+    /* ─── PREVIEW ─── */
+    .preview-card { position: sticky; top: 84px; }
+    .doc-frame { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; background: var(--white); max-height: 600px; overflow-y: auto; }
+    .doc-frame::-webkit-scrollbar { width: 4px; }
+    .doc-frame::-webkit-scrollbar-thumb { background: #d1d5db; border-radius: 2px; }
+
+    .dpp-header { background: linear-gradient(135deg, #065f46, #047857); padding: 20px 24px; color: white; }
+    .dpp-header-badge { display: inline-flex; align-items: center; gap: 6px; background: rgba(255,255,255,0.15); padding: 4px 10px; border-radius: 4px; font-size: 10px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+    .dpp-header-title { font-size: 18px; font-weight: 700; margin-bottom: 2px; }
+    .dpp-header-brand { font-size: 13px; opacity: 0.8; }
+    .dpp-product-img { width: 100%; max-height: 160px; object-fit: cover; display: block; }
+    .dpp-section { padding: 16px 24px; border-bottom: 1px solid #f3f4f6; }
+    .dpp-section:last-child { border-bottom: none; }
+    .dpp-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px; }
+    .dpp-row { display: flex; justify-content: space-between; align-items: flex-start; padding: 5px 0; font-size: 13px; }
+    .dpp-row-label { color: var(--text-muted); flex-shrink: 0; margin-right: 12px; }
+    .dpp-row-value { color: var(--text); font-weight: 500; text-align: right; word-break: break-word; }
+    .dpp-text-block { font-size: 13px; color: var(--text-secondary); line-height: 1.6; white-space: pre-wrap; }
+    .dpp-cert-badge { display: inline-block; padding: 4px 10px; background: var(--green-light); color: var(--green-dark); border: 1px solid var(--green-border); border-radius: 6px; font-size: 12px; font-weight: 600; margin: 2px 4px 2px 0; }
+    .dpp-energy-badge { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 6px; font-size: 16px; font-weight: 800; color: white; }
+    .dpp-footer { padding: 12px 24px; background: #f9fafb; font-size: 11px; color: var(--text-muted); text-align: center; }
+    .dpp-placeholder { padding: 40px 24px; text-align: center; color: var(--text-muted); font-size: 14px; }
+
+    /* ─── ACTIONS ─── */
+    .actions { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .actions-row { display: flex; gap: 8px; }
+    .actions-row .btn { flex: 1; justify-content: center; }
+    .btn { display: inline-flex; align-items: center; gap: 7px; padding: 10px 20px; border-radius: var(--radius); font-size: 14px; font-weight: 600; font-family: inherit; cursor: pointer; transition: all 0.15s; border: none; }
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: #d1d5db; background: #f9fafb; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+    .btn-success { background: var(--success); color: white; }
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    .shorten-result { display: none; padding: 12px; background: linear-gradient(135deg, rgba(238,97,35,0.03) 0%, rgba(16,185,129,0.03) 100%); border: 1px solid var(--border); border-radius: var(--radius); animation: fadeIn 0.3s ease-out both; }
+    .shorten-result.visible { display: block; }
+    .shorten-result-label { font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+    .shorten-result-row { display: flex; align-items: center; gap: 8px; }
+    .shorten-result-url { flex: 1; font-family: 'SF Mono', 'Fira Code', monospace; font-size: 15px; font-weight: 700; color: var(--orange); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .shorten-copy-btn { padding: 6px 14px; border-radius: 6px; font-size: 13px; font-weight: 600; font-family: inherit; cursor: pointer; border: 1.5px solid var(--orange-border); background: var(--white); color: var(--orange); transition: all 0.15s; }
+    .shorten-copy-btn:hover { background: var(--orange-light); }
+    .shorten-hint { font-size: 12px; color: var(--text-muted); margin-top: 8px; }
+    .shorten-hint a { color: var(--orange); font-weight: 600; text-decoration: none; }
+
+    /* ─── CTA / SEO / CROSS / FOOTER ─── */
+    .cta-banner { max-width: 1060px; margin: 0 auto 40px; padding: 0 24px; }
+    .cta-card { background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%); border-radius: var(--radius-lg); padding: 40px 36px; text-align: center; position: relative; overflow: hidden; }
+    .cta-card::before { content: ''; position: absolute; top: -50%; right: -20%; width: 300px; height: 300px; background: radial-gradient(circle, rgba(238,97,35,0.15) 0%, transparent 70%); pointer-events: none; }
+    .cta-card h2 { font-size: 26px; font-weight: 800; color: white; margin-bottom: 10px; position: relative; }
+    .cta-card p { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 24px; max-width: 480px; margin-left: auto; margin-right: auto; position: relative; }
+    .cta-btn { display: inline-flex; align-items: center; gap: 8px; background: var(--orange); color: white; border: none; border-radius: var(--radius); padding: 14px 32px; font-size: 16px; font-weight: 700; cursor: pointer; font-family: inherit; text-decoration: none; transition: background 0.15s, transform 0.15s; position: relative; }
+    .cta-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+    .cta-features { display: flex; justify-content: center; gap: 28px; margin-top: 24px; flex-wrap: wrap; position: relative; }
+    .cta-features span { font-size: 14px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 6px; }
+    .cta-features span::before { content: '✓'; color: var(--success); font-weight: 700; }
+
+    .seo-content { max-width: 1060px; margin: 0 auto 32px; padding: 0 24px; }
+    .seo-content .card { padding: 0; overflow: hidden; }
+    .seo-header { padding: 18px 24px; border-bottom: 1px solid var(--border); }
+    .seo-header h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+    .seo-body { padding: 24px; }
+    .seo-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; margin-top: 20px; }
+    .seo-body h4:first-child { margin-top: 0; }
+    .seo-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+    .cross-link { max-width: 1060px; margin: 0 auto 32px; padding: 0 24px; text-align: center; display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cross-link a { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; color: var(--orange); text-decoration: none; padding: 10px 20px; border: 1.5px solid var(--orange-border); border-radius: var(--radius); transition: all 0.15s; }
+    .cross-link a:hover { background: var(--orange-light); border-color: var(--orange); }
+
+    footer { text-align: center; padding: 32px 24px; border-top: 1px solid var(--border); color: var(--text-muted); font-size: 13px; }
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--orange); }
+
+    .spinner { display: inline-block; width: 16px; height: 16px; border: 2px solid rgba(0,0,0,0.1); border-top-color: var(--orange); border-radius: 50%; animation: spin 0.6s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    @media (max-width: 768px) {
+      .builder-wrap { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .hero h1 { font-size: 28px; }
+      .hero p { font-size: 16px; }
+      .card { padding: 24px 20px; }
+      nav { padding: 0 16px; }
+      .nav-tools { display: none; }
+      .field-row { grid-template-columns: 1fr; }
+      .cta-card { padding: 32px 24px; }
+      .cta-card h2 { font-size: 22px; }
+      .cta-features { gap: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <div class="nav-left">
+      <a href="/" class="nav-logo">
+        <svg viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg"><text x="0" y="24" font-family="Inter, sans-serif" font-weight="800" font-size="26" fill="#ee6123">bit.ly</text></svg>
+        <span>Free Tools</span>
+      </a>
+      <div class="nav-tools">
+        <a href="/" class="nav-tool-link">UTM Builder</a>
+        <a href="/qr-generator/" class="nav-tool-link">QR Generator</a>
+        <a href="/link-in-bio/" class="nav-tool-link">Link-in-Bio</a>
+        <a href="/digital-business-card/" class="nav-tool-link">Business Card</a>
+        <a href="/digital-product-passport/" class="nav-tool-link active">Product Passport</a>
+        <a href="/url-shortener/" class="nav-tool-link">URL Shortener</a>
+        <a href="/link-checker/" class="nav-tool-link">Link Checker</a>
+      </div>
+    </div>
+    <a href="https://bitly.com/pages/pricing" class="nav-cta">Sign Up Free</a>
+  </nav>
+
+  <section class="hero">
+    <div class="hero-badge">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      EU ESPR Regulation (EU) 2024/1781
+    </div>
+    <h1>Digital Product Passport Builder</h1>
+    <p>Create EU-compliant Digital Product Passport pages with product identity, sustainability data, and end-of-life information. Share via QR code on your product packaging.</p>
+  </section>
+
+  <section class="builder-wrap">
+    <div>
+      <!-- PRODUCT IDENTITY -->
+      <div class="card">
+        <div class="card-title">Product Identity</div>
+        <div class="field">
+          <label for="product-name">Product Name <span style="color:var(--red)">*</span></label>
+          <input id="product-name" type="text" placeholder="e.g. Organic Cotton T-Shirt" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="brand">Brand / Manufacturer</label>
+            <input id="brand" type="text" placeholder="e.g. EcoWear" />
+          </div>
+          <div class="field">
+            <label for="model-sku">Model / SKU</label>
+            <input id="model-sku" type="text" placeholder="e.g. ECO-TS-001" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="product-id">Unique Product Identifier</label>
+          <p class="hint">GTIN, serial number, or other unique ID (ISO/IEC 15459)</p>
+          <input id="product-id" type="text" placeholder="e.g. 5901234123457" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="category">Product Category</label>
+            <select id="category">
+              <option value="">Select category...</option>
+              <option value="Textiles">Textiles</option>
+              <option value="Electronics">Electronics</option>
+              <option value="Batteries">Batteries</option>
+              <option value="Furniture">Furniture</option>
+              <option value="Iron & Steel">Iron & Steel</option>
+              <option value="Footwear">Footwear</option>
+              <option value="Packaging">Packaging</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="country">Country of Manufacture</label>
+            <input id="country" type="text" placeholder="e.g. Portugal" />
+          </div>
+        </div>
+        <div class="field">
+          <label>Product Image</label>
+          <div id="img-upload-area" class="file-upload-area">
+            <input id="img-file" type="file" accept="image/*" />
+            <div class="file-upload-text"><strong>Click to upload</strong> or drag & drop<br />PNG, JPG (max 2MB)</div>
+          </div>
+          <div id="img-preview-row" class="img-preview-row">
+            <img id="img-preview-thumb" class="img-preview-thumb" src="" alt="Product preview" />
+            <span id="img-preview-name" class="img-preview-name"></span>
+            <button class="img-remove-btn" onclick="removeImage()">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SUSTAINABILITY -->
+      <div class="card">
+        <div class="card-title">Sustainability & Composition</div>
+        <div class="field">
+          <label for="materials">Materials / Composition</label>
+          <textarea id="materials" rows="3" placeholder="e.g. 95% organic cotton, 5% elastane"></textarea>
+        </div>
+        <div class="field">
+          <label for="substances">Substances of Concern</label>
+          <p class="hint">REACH/SVHC substances, CAS numbers if applicable</p>
+          <textarea id="substances" rows="2" placeholder="e.g. None identified / Lead (CAS 7439-92-1) < 0.01%"></textarea>
+        </div>
+        <div class="field">
+          <label for="recyclability">Recyclability Information</label>
+          <textarea id="recyclability" rows="2" placeholder="e.g. 100% recyclable through textile collection programs"></textarea>
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="carbon">Carbon Footprint</label>
+            <input id="carbon" type="text" placeholder="e.g. 2.3 kg CO₂e" />
+          </div>
+          <div class="field">
+            <label for="energy-rating">Energy Efficiency</label>
+            <select id="energy-rating">
+              <option value="">Not applicable</option>
+              <option value="A">A</option>
+              <option value="B">B</option>
+              <option value="C">C</option>
+              <option value="D">D</option>
+              <option value="E">E</option>
+              <option value="F">F</option>
+              <option value="G">G</option>
+            </select>
+          </div>
+        </div>
+        <div class="field">
+          <label>Certifications</label>
+          <div id="certs-container"></div>
+          <button class="btn-add-cert" onclick="addCert()">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M12 4v16m8-8H4"/></svg>
+            Add Certification
+          </button>
+        </div>
+      </div>
+
+      <!-- DURABILITY & END-OF-LIFE -->
+      <div class="card">
+        <div class="card-title">Durability & End-of-Life</div>
+        <div class="field-row">
+          <div class="field">
+            <label for="lifespan">Expected Lifespan</label>
+            <input id="lifespan" type="text" placeholder="e.g. 5 years" />
+          </div>
+          <div class="field">
+            <label for="warranty">Warranty</label>
+            <input id="warranty" type="text" placeholder="e.g. 2-year manufacturer warranty" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="repair">Repair Instructions</label>
+          <textarea id="repair" rows="2" placeholder="e.g. Machine washable at 30°C. Minor tears can be repaired by a tailor."></textarea>
+        </div>
+        <div class="field">
+          <label for="disposal">Disassembly / Recycling Instructions</label>
+          <textarea id="disposal" rows="2" placeholder="e.g. Remove buttons and zippers before recycling. Fabric can be composted."></textarea>
+        </div>
+        <div class="field">
+          <label for="safety">Safety Information</label>
+          <textarea id="safety" rows="2" placeholder="e.g. Conforms to OEKO-TEX Standard 100. No harmful chemicals detected."></textarea>
+        </div>
+      </div>
+
+      <!-- COMPLIANCE -->
+      <div class="card">
+        <div class="card-title">Compliance & Documentation</div>
+        <div class="field">
+          <label for="conformity">EU Declaration of Conformity</label>
+          <input id="conformity" type="text" placeholder="e.g. DoC-ECO-2025-001" />
+        </div>
+        <div class="field">
+          <label for="standards">Applicable Standards</label>
+          <input id="standards" type="text" placeholder="e.g. ISO 14001, EN 13688, OEKO-TEX 100" />
+        </div>
+        <div class="field-row">
+          <div class="field">
+            <label for="responsible-entity">Responsible Entity</label>
+            <input id="responsible-entity" type="text" placeholder="e.g. EcoWear GmbH" />
+          </div>
+          <div class="field">
+            <label for="contact-info">Contact</label>
+            <input id="contact-info" type="text" placeholder="e.g. compliance@ecowear.eu" />
+          </div>
+        </div>
+        <div class="field">
+          <label for="issue-date">Date of Issue</label>
+          <input id="issue-date" type="date" />
+        </div>
+      </div>
+    </div>
+
+    <!-- PREVIEW -->
+    <div class="card preview-card">
+      <div class="card-title">Live Preview</div>
+      <div id="doc-frame" class="doc-frame"></div>
+      <div class="actions">
+        <div class="actions-row">
+          <button id="btn-copy-html" class="btn btn-primary" onclick="copyHtml()" disabled>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+            <span id="btn-copy-html-text">Copy HTML</span>
+          </button>
+          <button id="btn-download" class="btn btn-secondary" onclick="downloadHtml()" disabled>
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v2a2 2 0 002 2h12a2 2 0 002-2v-2M7 10l5 5 5-5M12 15V3"/></svg>
+            Download
+          </button>
+        </div>
+        <button id="btn-shorten" class="btn btn-secondary" onclick="shortenUrl()" disabled style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101"/><path stroke-linecap="round" stroke-linejoin="round" d="M10.172 13.828a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.102 1.101"/></svg>
+          <span id="btn-shorten-text">Shorten with Bitly</span>
+        </button>
+        <div id="shorten-result" class="shorten-result">
+          <div class="shorten-result-label">Shortened URL</div>
+          <div class="shorten-result-row">
+            <span id="shorten-result-url" class="shorten-result-url"></span>
+            <button id="shorten-copy-btn" class="shorten-copy-btn" onclick="copyShortUrl()">Copy</button>
+          </div>
+          <p class="shorten-hint">Use this with <a href="/qr-generator/">our QR Generator</a> for product packaging</p>
+        </div>
+        <button class="btn btn-secondary" onclick="resetForm()" style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-banner">
+    <div class="cta-card">
+      <h2>Link every product to its passport</h2>
+      <p>Create branded Bitly short links for your product passports. Track scans, manage links at scale, and ensure every product is traceable.</p>
+      <a href="https://bitly.com/pages/pricing" class="cta-btn">Get Started Free <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+      <div class="cta-features"><span>Branded short links</span><span>Scan analytics</span><span>QR Codes</span><span>Enterprise scale</span></div>
+    </div>
+  </section>
+
+  <section class="seo-content">
+    <div class="card">
+      <div class="seo-header"><h3>About EU Digital Product Passports</h3></div>
+      <div class="seo-body">
+        <h4>What is a Digital Product Passport?</h4>
+        <p>A Digital Product Passport (DPP) is a standardized digital record mandated by the EU under the Ecodesign for Sustainable Products Regulation (ESPR) — Regulation (EU) 2024/1781. It contains verified information about a product's identity, materials, environmental impact, durability, and end-of-life guidance. The DPP is accessible via a unique identifier, typically a QR code on the product or its packaging.</p>
+        <h4>Who needs a Digital Product Passport?</h4>
+        <p>The regulation applies to all companies selling products in the EU, regardless of where the product is manufactured. Manufacturers, importers, distributors, and online retailers all bear responsibility. The rollout is phased: batteries and iron/steel from 2026–2027, textiles by 2027, electronics and furniture by 2028–2029, and all remaining product groups by 2030. Only food, pharmaceuticals, and animal feed are exempt.</p>
+        <h4>What data is required?</h4>
+        <p>The DPP must include a unique product identifier (compliant with ISO/IEC 15459), product composition and materials, substances of concern, sustainability and environmental metrics, repair and disassembly instructions, recycling guidance, applicable certifications, and EU Declaration of Conformity references. All data must be machine-readable and accessible via the EU's central digital registry.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cross-link">
+    <a href="/qr-generator/">Also try: QR Code Generator <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+    <a href="/digital-business-card/">Also try: Digital Business Card <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg></a>
+  </section>
+
+  <footer>
+    <p>A free tool by <a href="https://bitly.com">Bitly</a> · <a href="/">UTM Builder</a> · <a href="/qr-generator/">QR Generator</a> · <a href="/link-in-bio/">Link-in-Bio</a> · <a href="/digital-business-card/">Business Card</a> · Product Passport · <a href="/url-shortener/">URL Shortener</a> · <a href="/link-checker/">Link Checker</a></p>
+  </footer>
+
+  <script>
+    // ─── STATE ──────────────────────────────
+    const state = {
+      productName:'', brand:'', modelSku:'', productId:'', category:'', country:'',
+      imageDataUrl: null,
+      materials:'', substances:'', recyclability:'', carbon:'', energyRating:'',
+      certs: [],
+      lifespan:'', warranty:'', repair:'', disposal:'', safety:'',
+      conformity:'', standards:'', responsibleEntity:'', contactInfo:'', issueDate:''
+    };
+    let nextCertId = 0, shortUrl = null, shortening = false, debounceTimer = null;
+
+    // ─── REFS ───────────────────────────────
+    const fieldMap = {
+      'product-name':'productName', 'brand':'brand', 'model-sku':'modelSku', 'product-id':'productId',
+      'category':'category', 'country':'country', 'materials':'materials', 'substances':'substances',
+      'recyclability':'recyclability', 'carbon':'carbon', 'energy-rating':'energyRating',
+      'lifespan':'lifespan', 'warranty':'warranty', 'repair':'repair', 'disposal':'disposal', 'safety':'safety',
+      'conformity':'conformity', 'standards':'standards', 'responsible-entity':'responsibleEntity',
+      'contact-info':'contactInfo', 'issue-date':'issueDate'
+    };
+
+    Object.entries(fieldMap).forEach(([elId, stateKey]) => {
+      const el = document.getElementById(elId);
+      if (el) el.addEventListener('input', () => { state[stateKey] = el.value; debouncedUpdate(); });
+      if (el && el.tagName === 'SELECT') el.addEventListener('change', () => { state[stateKey] = el.value; debouncedUpdate(); });
+    });
+
+    const $imgFile = document.getElementById('img-file');
+    const $imgUploadArea = document.getElementById('img-upload-area');
+    const $imgPreviewRow = document.getElementById('img-preview-row');
+    const $imgPreviewThumb = document.getElementById('img-preview-thumb');
+    const $imgPreviewName = document.getElementById('img-preview-name');
+    const $certsContainer = document.getElementById('certs-container');
+    const $docFrame = document.getElementById('doc-frame');
+    const $btnCopyHtml = document.getElementById('btn-copy-html');
+    const $btnDownload = document.getElementById('btn-download');
+    const $btnShorten = document.getElementById('btn-shorten');
+
+    // ─── HELPERS ────────────────────────────
+    function escHtml(s) { const d = document.createElement('div'); d.textContent = s; return d.innerHTML; }
+    function escAttr(s) { return s.replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+    function debouncedUpdate() { clearTimeout(debounceTimer); debounceTimer = setTimeout(updatePreview, 200); }
+
+    // ─── IMAGE ──────────────────────────────
+    $imgFile.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      if (file.size > 2*1024*1024) { alert('Image must be under 2MB'); $imgFile.value=''; return; }
+      const reader = new FileReader();
+      reader.onload = (ev) => {
+        state.imageDataUrl = ev.target.result;
+        $imgPreviewThumb.src = state.imageDataUrl;
+        $imgPreviewName.textContent = file.name;
+        $imgPreviewRow.classList.add('visible');
+        $imgUploadArea.classList.add('has-file');
+        debouncedUpdate();
+      };
+      reader.readAsDataURL(file);
+    });
+
+    function removeImage() {
+      state.imageDataUrl = null;
+      $imgFile.value = '';
+      $imgPreviewRow.classList.remove('visible');
+      $imgUploadArea.classList.remove('has-file');
+      debouncedUpdate();
+    }
+
+    // ─── CERTS ──────────────────────────────
+    function addCert() {
+      const id = nextCertId++;
+      const certData = { id, name: '' };
+      state.certs.push(certData);
+
+      const item = document.createElement('div');
+      item.className = 'cert-item';
+      item.dataset.certId = id;
+
+      const nameInput = document.createElement('input');
+      nameInput.type = 'text';
+      nameInput.placeholder = 'e.g. OEKO-TEX Standard 100';
+      nameInput.addEventListener('input', () => { certData.name = nameInput.value; debouncedUpdate(); });
+
+      const delBtn = document.createElement('button');
+      delBtn.className = 'cert-delete-btn';
+      delBtn.innerHTML = '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>';
+      delBtn.addEventListener('click', () => {
+        state.certs = state.certs.filter(c => c.id !== id);
+        item.remove();
+        debouncedUpdate();
+      });
+
+      item.appendChild(nameInput);
+      item.appendChild(delBtn);
+      $certsContainer.appendChild(item);
+      nameInput.focus();
+      debouncedUpdate();
+    }
+
+    // ─── ENERGY COLORS ──────────────────────
+    const ENERGY_COLORS = { A:'#00a651', B:'#50b848', C:'#b5cc18', D:'#ffd500', E:'#f8a01c', F:'#ef7b10', G:'#e30613' };
+
+    // ─── PREVIEW ────────────────────────────
+    function updatePreview() {
+      const hasContent = state.productName;
+
+      if (!hasContent) {
+        $docFrame.innerHTML = '<div class="dpp-placeholder"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" width="40" height="40" style="opacity:0.3;margin-bottom:12px"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h3.75M9 15h3.75M9 18h3.75m3 .75H18a2.25 2.25 0 002.25-2.25V6.108c0-1.135-.845-2.098-1.976-2.192a48.424 48.424 0 00-1.123-.08m-5.801 0c-.065.21-.1.433-.1.664 0 .414.336.75.75.75h4.5a.75.75 0 00.75-.75 2.25 2.25 0 00-.1-.664m-5.8 0A2.251 2.251 0 0113.5 2.25H15c1.012 0 1.867.668 2.15 1.586m-5.8 0c-.376.023-.75.05-1.124.08C9.095 4.01 8.25 4.973 8.25 6.108V8.25m0 0H4.875c-.621 0-1.125.504-1.125 1.125v11.25c0 .621.504 1.125 1.125 1.125h9.75c.621 0 1.125-.504 1.125-1.125V9.375c0-.621-.504-1.125-1.125-1.125H8.25z"/></svg><br />Enter a product name to see the preview</div>';
+        $btnCopyHtml.disabled = true;
+        $btnDownload.disabled = true;
+        $btnShorten.disabled = true;
+        return;
+      }
+
+      let html = '';
+
+      // Header
+      html += '<div class="dpp-header">';
+      html += '<div class="dpp-header-badge"><svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="12" height="12"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg> Digital Product Passport</div>';
+      html += '<div class="dpp-header-title">' + escHtml(state.productName) + '</div>';
+      if (state.brand) html += '<div class="dpp-header-brand">' + escHtml(state.brand) + (state.modelSku ? ' — ' + escHtml(state.modelSku) : '') + '</div>';
+      html += '</div>';
+
+      // Image
+      if (state.imageDataUrl) {
+        html += '<img class="dpp-product-img" src="' + escAttr(state.imageDataUrl) + '" alt="' + escAttr(state.productName) + '" />';
+      }
+
+      // Identity section
+      const idRows = [
+        ['Product ID', state.productId],
+        ['Category', state.category],
+        ['Country', state.country],
+      ].filter(r => r[1]);
+
+      if (idRows.length) {
+        html += '<div class="dpp-section">';
+        html += '<div class="dpp-section-title">Product Identity</div>';
+        idRows.forEach(([label, val]) => {
+          html += '<div class="dpp-row"><span class="dpp-row-label">' + label + '</span><span class="dpp-row-value">' + escHtml(val) + '</span></div>';
+        });
+        html += '</div>';
+      }
+
+      // Sustainability section
+      const hasSustainability = state.materials || state.substances || state.recyclability || state.carbon || state.energyRating || state.certs.some(c => c.name);
+      if (hasSustainability) {
+        html += '<div class="dpp-section">';
+        html += '<div class="dpp-section-title">Sustainability & Composition</div>';
+        if (state.materials) html += '<div class="dpp-row"><span class="dpp-row-label">Materials</span><span class="dpp-row-value">' + escHtml(state.materials) + '</span></div>';
+        if (state.substances) html += '<div class="dpp-row"><span class="dpp-row-label">Substances of Concern</span><span class="dpp-row-value">' + escHtml(state.substances) + '</span></div>';
+        if (state.recyclability) html += '<div class="dpp-row"><span class="dpp-row-label">Recyclability</span><span class="dpp-row-value">' + escHtml(state.recyclability) + '</span></div>';
+        if (state.carbon) html += '<div class="dpp-row"><span class="dpp-row-label">Carbon Footprint</span><span class="dpp-row-value">' + escHtml(state.carbon) + '</span></div>';
+        if (state.energyRating) {
+          const col = ENERGY_COLORS[state.energyRating] || '#666';
+          html += '<div class="dpp-row"><span class="dpp-row-label">Energy Rating</span><span class="dpp-row-value"><span class="dpp-energy-badge" style="background:' + col + '">' + state.energyRating + '</span></span></div>';
+        }
+        const activeCerts = state.certs.filter(c => c.name);
+        if (activeCerts.length) {
+          html += '<div style="margin-top:8px">';
+          activeCerts.forEach(c => { html += '<span class="dpp-cert-badge">' + escHtml(c.name) + '</span>'; });
+          html += '</div>';
+        }
+        html += '</div>';
+      }
+
+      // Durability section
+      const hasDurability = state.lifespan || state.warranty || state.repair || state.disposal || state.safety;
+      if (hasDurability) {
+        html += '<div class="dpp-section">';
+        html += '<div class="dpp-section-title">Durability & End-of-Life</div>';
+        if (state.lifespan) html += '<div class="dpp-row"><span class="dpp-row-label">Lifespan</span><span class="dpp-row-value">' + escHtml(state.lifespan) + '</span></div>';
+        if (state.warranty) html += '<div class="dpp-row"><span class="dpp-row-label">Warranty</span><span class="dpp-row-value">' + escHtml(state.warranty) + '</span></div>';
+        if (state.repair) { html += '<div style="margin-top:6px"><div class="dpp-row-label" style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Repair Instructions</div><div class="dpp-text-block">' + escHtml(state.repair) + '</div></div>'; }
+        if (state.disposal) { html += '<div style="margin-top:6px"><div class="dpp-row-label" style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Recycling Instructions</div><div class="dpp-text-block">' + escHtml(state.disposal) + '</div></div>'; }
+        if (state.safety) { html += '<div style="margin-top:6px"><div class="dpp-row-label" style="font-size:13px;color:var(--text-muted);margin-bottom:4px">Safety</div><div class="dpp-text-block">' + escHtml(state.safety) + '</div></div>'; }
+        html += '</div>';
+      }
+
+      // Compliance section
+      const hasCompliance = state.conformity || state.standards || state.responsibleEntity || state.issueDate;
+      if (hasCompliance) {
+        html += '<div class="dpp-section">';
+        html += '<div class="dpp-section-title">Compliance</div>';
+        if (state.conformity) html += '<div class="dpp-row"><span class="dpp-row-label">Declaration of Conformity</span><span class="dpp-row-value">' + escHtml(state.conformity) + '</span></div>';
+        if (state.standards) html += '<div class="dpp-row"><span class="dpp-row-label">Standards</span><span class="dpp-row-value">' + escHtml(state.standards) + '</span></div>';
+        if (state.responsibleEntity) html += '<div class="dpp-row"><span class="dpp-row-label">Responsible Entity</span><span class="dpp-row-value">' + escHtml(state.responsibleEntity) + (state.contactInfo ? '<br />' + escHtml(state.contactInfo) : '') + '</span></div>';
+        if (state.issueDate) html += '<div class="dpp-row"><span class="dpp-row-label">Issued</span><span class="dpp-row-value">' + escHtml(state.issueDate) + '</span></div>';
+        html += '</div>';
+      }
+
+      // Footer
+      html += '<div class="dpp-footer">EU Digital Product Passport · Regulation (EU) 2024/1781</div>';
+
+      $docFrame.innerHTML = html;
+      $btnCopyHtml.disabled = false;
+      $btnDownload.disabled = false;
+      $btnShorten.disabled = shortening;
+    }
+
+    // ─── HTML GENERATION ────────────────────
+    function generatePageHtml() {
+      const name = escHtml(state.productName || 'Product Passport');
+      let imgHtml = '';
+      if (state.imageDataUrl) imgHtml = '    <img style="width:100%;max-height:200px;object-fit:cover;display:block" src="' + escAttr(state.imageDataUrl) + '" alt="' + escAttr(state.productName) + '" />\n';
+
+      function row(label, val) {
+        if (!val) return '';
+        return '      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span style="color:#6b7280">' + label + '</span><span style="font-weight:500;text-align:right;word-break:break-word">' + escHtml(val) + '</span></div>\n';
+      }
+
+      function textBlock(label, val) {
+        if (!val) return '';
+        return '      <div style="margin-top:8px"><div style="font-size:13px;color:#6b7280;margin-bottom:4px">' + label + '</div><div style="font-size:14px;color:#4b5563;line-height:1.6;white-space:pre-wrap">' + escHtml(val) + '</div></div>\n';
+      }
+
+      let idSection = row('Product ID', state.productId) + row('Category', state.category) + row('Country', state.country);
+      let susSection = row('Materials', state.materials) + row('Substances of Concern', state.substances) + row('Recyclability', state.recyclability) + row('Carbon Footprint', state.carbon);
+      if (state.energyRating) susSection += '      <div style="display:flex;justify-content:space-between;padding:6px 0;font-size:14px"><span style="color:#6b7280">Energy Rating</span><span style="display:inline-flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:6px;font-size:16px;font-weight:800;color:white;background:' + (ENERGY_COLORS[state.energyRating]||'#666') + '">' + state.energyRating + '</span></div>\n';
+      const activeCerts = state.certs.filter(c => c.name);
+      if (activeCerts.length) {
+        susSection += '      <div style="margin-top:8px">';
+        activeCerts.forEach(c => { susSection += '<span style="display:inline-block;padding:4px 10px;background:#ecfdf5;color:#065f46;border:1px solid #a7f3d0;border-radius:6px;font-size:12px;font-weight:600;margin:2px 4px 2px 0">' + escHtml(c.name) + '</span>'; });
+        susSection += '</div>\n';
+      }
+      let durSection = row('Lifespan', state.lifespan) + row('Warranty', state.warranty) + textBlock('Repair Instructions', state.repair) + textBlock('Recycling Instructions', state.disposal) + textBlock('Safety', state.safety);
+      let compSection = row('Declaration of Conformity', state.conformity) + row('Standards', state.standards);
+      if (state.responsibleEntity) compSection += row('Responsible Entity', state.responsibleEntity + (state.contactInfo ? ' — ' + state.contactInfo : ''));
+      if (state.issueDate) compSection += row('Issued', state.issueDate);
+
+      function section(title, content) {
+        if (!content.trim()) return '';
+        return '    <div style="padding:16px 24px;border-bottom:1px solid #f3f4f6">\n      <div style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;color:#9ca3af;margin-bottom:10px">' + title + '</div>\n' + content + '    </div>\n';
+      }
+
+      return '<!DOCTYPE html>\n<html lang="en">\n<head>\n  <meta charset="UTF-8" />\n  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\n  <title>' + name + ' — Digital Product Passport</title>\n  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />\n  <style>\n    * { box-sizing: border-box; margin: 0; padding: 0; }\n    body { font-family: \'Inter\', sans-serif; background: #f9fafb; color: #2d2d3f; min-height: 100vh; display: flex; justify-content: center; padding: 32px 16px; }\n    .doc { max-width: 600px; width: 100%; background: white; border-radius: 12px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06), 0 6px 24px rgba(0,0,0,0.04); }\n  </style>\n</head>\n<body>\n  <div class="doc">\n    <div style="background:linear-gradient(135deg,#065f46,#047857);padding:24px;color:white">\n      <div style="display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,0.15);padding:4px 10px;border-radius:4px;font-size:10px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:8px">Digital Product Passport</div>\n      <div style="font-size:20px;font-weight:700">' + name + '</div>\n' + (state.brand ? '      <div style="font-size:14px;opacity:0.8;margin-top:2px">' + escHtml(state.brand) + (state.modelSku ? ' — ' + escHtml(state.modelSku) : '') + '</div>\n' : '') + '    </div>\n' + imgHtml + section('Product Identity', idSection) + section('Sustainability & Composition', susSection) + section('Durability & End-of-Life', durSection) + section('Compliance', compSection) + '    <div style="padding:12px 24px;background:#f9fafb;font-size:11px;color:#9ca3af;text-align:center">EU Digital Product Passport · Regulation (EU) 2024/1781 · Generated with <a href="https://bitly-free-tools.netlify.app/digital-product-passport/" style="color:#9ca3af">Bitly</a></div>\n  </div>\n</body>\n</html>';
+    }
+
+    // ─── ACTIONS ────────────────────────────
+    function copyHtml() {
+      navigator.clipboard.writeText(generatePageHtml()).then(() => {
+        const $t = document.getElementById('btn-copy-html-text');
+        $t.textContent = 'Copied!'; $btnCopyHtml.classList.replace('btn-primary','btn-success');
+        setTimeout(() => { $t.textContent = 'Copy HTML'; $btnCopyHtml.classList.replace('btn-success','btn-primary'); }, 2000);
+      });
+    }
+
+    function downloadHtml() {
+      const blob = new Blob([generatePageHtml()], { type: 'text/html' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = (state.productName || 'product-passport').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'') + '-dpp.html';
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function generateShortCode() {
+      const chars = 'abcdefghijkmnpqrstuvwxyz23456789ABCDEFGHJKLMNPQRSTUVWXYZ';
+      let code = '';
+      for (let i = 0; i < 7; i++) code += chars.charAt(Math.floor(Math.random() * chars.length));
+      return code;
+    }
+
+    function shortenUrl() {
+      if (shortening) return;
+      shortening = true; $btnShorten.disabled = true;
+      document.getElementById('btn-shorten-text').innerHTML = '<span class="spinner"></span> Shortening...';
+      setTimeout(() => {
+        shortening = false;
+        shortUrl = 'https://bit.ly/' + generateShortCode();
+        document.getElementById('shorten-result-url').textContent = shortUrl;
+        document.getElementById('shorten-result').classList.add('visible');
+        document.getElementById('btn-shorten-text').textContent = 'Shorten Again';
+        $btnShorten.disabled = false;
+      }, 800 + Math.random() * 600);
+    }
+
+    function copyShortUrl() {
+      if (!shortUrl) return;
+      navigator.clipboard.writeText(shortUrl).then(() => {
+        const btn = document.getElementById('shorten-copy-btn');
+        btn.textContent = 'Copied!';
+        setTimeout(() => { btn.textContent = 'Copy'; }, 2000);
+      });
+    }
+
+    function resetForm() {
+      Object.keys(state).forEach(k => {
+        if (typeof state[k] === 'string') state[k] = '';
+        if (Array.isArray(state[k])) state[k] = [];
+      });
+      state.imageDataUrl = null;
+      nextCertId = 0;
+
+      Object.keys(fieldMap).forEach(elId => {
+        const el = document.getElementById(elId);
+        if (el) el.value = '';
+      });
+
+      $imgFile.value = '';
+      $imgPreviewRow.classList.remove('visible');
+      $imgUploadArea.classList.remove('has-file');
+      $certsContainer.innerHTML = '';
+
+      shortUrl = null; shortening = false;
+      document.getElementById('shorten-result').classList.remove('visible');
+      document.getElementById('btn-shorten-text').textContent = 'Shorten with Bitly';
+
+      updatePreview();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // ─── INIT ───────────────────────────────
+    updatePreview();
+  </script>
+</body>
+</html>

@@ -1,0 +1,1686 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Free Link Checker — Check Short URLs for Safety | Bitly</title>
+  <meta name="description" content="Check where shortened URLs lead before clicking. Verify bit.ly, tinyurl, t.co and other short links for safety. Free tool, no signup required." />
+  <meta name="keywords" content="link checker, URL checker, check short URL, short link safety, bit.ly preview, URL unshortener, link expander, link safety, short URL destination" />
+  <meta property="og:title" content="Free Link Checker — Check Short URLs for Safety | Bitly" />
+  <meta property="og:description" content="Check where shortened URLs lead before you click. Verify any short link for safety. Free tool — no signup required." />
+  <meta property="og:type" content="website" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🔗</text></svg>" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #ee6123;
+      --orange-hover: #d4551d;
+      --orange-light: rgba(238, 97, 35, 0.08);
+      --orange-border: rgba(238, 97, 35, 0.25);
+      --dark: #1a1a2e;
+      --text: #2d2d3f;
+      --text-secondary: #6b7280;
+      --text-muted: #9ca3af;
+      --bg: #fafafa;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --border-focus: #ee6123;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.08);
+      --red: #ef4444;
+      --blue: #3b82f6;
+      --blue-light: rgba(59, 130, 246, 0.08);
+      --blue-border: rgba(59, 130, 246, 0.25);
+      --radius: 10px;
+      --radius-lg: 14px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ─── NAV ─────────────────────────────── */
+    nav {
+      background: var(--white);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .nav-left { display: flex; align-items: center; gap: 16px; }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--dark);
+    }
+
+    .nav-logo svg { height: 28px; width: auto; }
+
+    .nav-logo span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      padding-left: 10px;
+      border-left: 1px solid var(--border);
+    }
+
+    .nav-tools { display: flex; align-items: center; gap: 4px; }
+
+    .nav-tool-link {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      text-decoration: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      transition: color 0.15s, background 0.15s;
+    }
+
+    .nav-tool-link:hover { color: var(--orange); background: var(--orange-light); }
+    .nav-tool-link.active { color: var(--orange); background: var(--orange-light); }
+
+    .nav-cta {
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      padding: 9px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s;
+    }
+
+    .nav-cta:hover { background: var(--orange-hover); }
+
+    /* ─── HERO ────────────────────────────── */
+    .hero {
+      text-align: center;
+      padding: 48px 24px 32px;
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .hero h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.15;
+      color: var(--dark);
+      margin-bottom: 14px;
+      letter-spacing: -0.02em;
+    }
+
+    .hero p {
+      font-size: 18px;
+      color: var(--text-secondary);
+      max-width: 540px;
+      margin: 0 auto;
+      line-height: 1.6;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: var(--blue);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 14px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      letter-spacing: 0.02em;
+    }
+
+    /* ─── TWO-COLUMN BUILDER ─────────────── */
+    .builder-wrap {
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+      display: grid;
+      grid-template-columns: 1fr 380px;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ─── CARDS ───────────────────────────── */
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 28px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04), 0 6px 24px rgba(0,0,0,0.03);
+      margin-bottom: 20px;
+    }
+
+    .card:last-child { margin-bottom: 0; }
+
+    .card-title {
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 16px;
+    }
+
+    /* ─── FORM FIELDS ────────────────────── */
+    .field { margin-bottom: 16px; }
+    .field:last-child { margin-bottom: 0; }
+
+    .field label {
+      display: block;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .field .hint {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .field input[type="text"],
+    .field input[type="url"] {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-family: inherit;
+      color: var(--text);
+      background: var(--white);
+      transition: border-color 0.15s, box-shadow 0.15s;
+      outline: none;
+    }
+
+    .field input:focus {
+      border-color: var(--border-focus);
+      box-shadow: 0 0 0 3px var(--orange-light);
+    }
+
+    .field input::placeholder { color: var(--text-muted); }
+
+    .field input.error {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.08);
+    }
+
+    .error-msg {
+      font-size: 13px;
+      color: var(--red);
+      margin-top: 4px;
+      display: none;
+    }
+
+    .error-msg.visible { display: block; }
+
+    .required { color: var(--red); font-weight: 600; }
+
+    /* ─── CHECK BUTTON ───────────────────── */
+    .btn-check-link {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 20px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      font-size: 15px;
+      font-weight: 700;
+      font-family: inherit;
+      cursor: pointer;
+      transition: background 0.15s;
+      margin-top: 12px;
+    }
+
+    .btn-check-link:hover { background: var(--orange-hover); }
+    .btn-check-link:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-check-link svg { width: 18px; height: 18px; flex-shrink: 0; }
+
+    /* ─── INFO BOXES ─────────────────────── */
+    .info-box {
+      padding: 14px 16px;
+      border-radius: var(--radius);
+      font-size: 13px;
+      line-height: 1.6;
+      margin-bottom: 12px;
+    }
+
+    .info-box:last-child { margin-bottom: 0; }
+
+    .info-box-blue {
+      background: var(--blue-light);
+      border: 1px solid var(--blue-border);
+      color: #1e40af;
+    }
+
+    .info-box-orange {
+      background: var(--orange-light);
+      border: 1px solid var(--orange-border);
+      color: #c2410c;
+    }
+
+    .info-box-green {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      color: #065f46;
+    }
+
+    .info-box strong { font-weight: 700; }
+    .info-box a { color: inherit; font-weight: 600; text-decoration: underline; }
+
+    .info-box code {
+      background: rgba(0,0,0,0.06);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 12px;
+    }
+
+    /* ─── GUIDE TABS ─────────────────────── */
+    .guide-tabs {
+      display: flex;
+      gap: 4px;
+      margin-bottom: 16px;
+      border-bottom: 2px solid var(--border);
+      padding-bottom: 0;
+    }
+
+    .guide-tab {
+      padding: 8px 16px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+      background: none;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -2px;
+      cursor: pointer;
+      font-family: inherit;
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .guide-tab:hover { color: var(--text); }
+
+    .guide-tab.active {
+      color: var(--orange);
+      border-bottom-color: var(--orange);
+    }
+
+    .guide-panel { display: none; }
+    .guide-panel.active { display: block; }
+
+    /* ─── PREVIEW CARD ───────────────────── */
+    .preview-card {
+      position: sticky;
+      top: 84px;
+    }
+
+    .preview-section { margin-bottom: 20px; }
+    .preview-section:last-child { margin-bottom: 0; }
+
+    .preview-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      margin-bottom: 8px;
+    }
+
+    /* ─── SERVICE BADGE ──────────────────── */
+    .service-badge {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 12px 16px;
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .service-badge-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      color: white;
+      flex-shrink: 0;
+      letter-spacing: -0.02em;
+    }
+
+    .service-badge-info { flex: 1; min-width: 0; }
+
+    .service-badge-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .service-badge-url {
+      font-size: 12px;
+      color: var(--text-muted);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .service-placeholder {
+      text-align: center;
+      padding: 20px;
+      font-size: 14px;
+      color: var(--text-muted);
+    }
+
+    /* ─── COMPLIANCE STATUS ──────────────── */
+    .compliance-status {
+      border-radius: var(--radius);
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .compliance-status:last-child { margin-bottom: 0; }
+
+    .compliance-status-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+
+    .compliance-status-body {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 4px;
+      line-height: 1.5;
+      padding-left: 28px;
+    }
+
+    .status-icon {
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .status-pass .status-icon { background: var(--success); }
+    .status-fail .status-icon { background: var(--red); }
+    .status-warn .status-icon { background: var(--orange); }
+
+    .status-pass { background: var(--success-bg); border: 1px solid rgba(16, 185, 129, 0.25); }
+    .status-pass .compliance-status-header { color: #065f46; }
+
+    .status-fail { background: rgba(239, 68, 68, 0.06); border: 1px solid rgba(239, 68, 68, 0.2); }
+    .status-fail .compliance-status-header { color: #991b1b; }
+
+    .status-warn { background: var(--orange-light); border: 1px solid var(--orange-border); }
+    .status-warn .compliance-status-header { color: #c2410c; }
+
+    /* ─── PREVIEW URL BOX ────────────────── */
+    .preview-url-box {
+      background: #f9fafb;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      word-break: break-all;
+    }
+
+    .preview-url-value {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1.6;
+    }
+
+    .preview-url-label {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .preview-url-placeholder {
+      font-size: 14px;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 10px;
+    }
+
+    .no-preview-msg {
+      background: var(--orange-light);
+      border: 1px solid var(--orange-border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+      font-size: 13px;
+      color: #c2410c;
+      line-height: 1.6;
+    }
+
+    /* ─── ACTIONS ─────────────────────────── */
+    .actions {
+      margin-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .actions-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .actions-row .btn { flex: 1; justify-content: center; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 10px 20px;
+      border-radius: var(--radius);
+      font-size: 14px;
+      font-weight: 600;
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s;
+      border: none;
+    }
+
+    .btn-primary { background: var(--orange); color: white; }
+    .btn-primary:hover { background: var(--orange-hover); }
+    .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-secondary { background: transparent; color: var(--text); border: 1.5px solid var(--border); }
+    .btn-secondary:hover { border-color: #d1d5db; background: #f9fafb; }
+    .btn-secondary:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .btn-success { background: var(--success); color: white; }
+
+    .btn svg { width: 16px; height: 16px; flex-shrink: 0; }
+
+    /* ─── CTA BANNER ─────────────────────── */
+    .cta-banner {
+      max-width: 1000px;
+      margin: 0 auto 40px;
+      padding: 0 24px;
+    }
+
+    .cta-card {
+      background: linear-gradient(135deg, #1a1a2e 0%, #2d2b55 100%);
+      border-radius: var(--radius-lg);
+      padding: 40px 36px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-card::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -20%;
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, rgba(238,97,35,0.15) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .cta-card h2 { font-size: 26px; font-weight: 800; color: white; margin-bottom: 10px; position: relative; }
+    .cta-card p { font-size: 16px; color: rgba(255,255,255,0.7); margin-bottom: 24px; max-width: 440px; margin-left: auto; margin-right: auto; position: relative; }
+
+    .cta-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--orange);
+      color: white;
+      border: none;
+      border-radius: var(--radius);
+      padding: 14px 32px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      text-decoration: none;
+      transition: background 0.15s, transform 0.15s;
+      position: relative;
+    }
+
+    .cta-btn:hover { background: var(--orange-hover); transform: translateY(-1px); }
+
+    .cta-features {
+      display: flex;
+      justify-content: center;
+      gap: 28px;
+      margin-top: 24px;
+      flex-wrap: wrap;
+      position: relative;
+    }
+
+    .cta-features span { font-size: 14px; color: rgba(255,255,255,0.6); display: flex; align-items: center; gap: 6px; }
+    .cta-features span::before { content: '\2713'; color: var(--success); font-weight: 700; }
+
+    /* ─── SEO CONTENT ────────────────────── */
+    .seo-content {
+      max-width: 1000px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+    }
+
+    .seo-content .card { padding: 0; overflow: hidden; }
+
+    .seo-header {
+      padding: 18px 24px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .seo-header h3 { font-size: 15px; font-weight: 700; color: var(--text); }
+
+    .seo-body { padding: 24px; }
+    .seo-body h4 { font-size: 15px; font-weight: 700; color: var(--text); margin-bottom: 8px; margin-top: 20px; }
+    .seo-body h4:first-child { margin-top: 0; }
+    .seo-body p { font-size: 14px; color: var(--text-secondary); line-height: 1.7; }
+
+    /* ─── CROSS-LINK ─────────────────────── */
+    .cross-link {
+      max-width: 1000px;
+      margin: 0 auto 32px;
+      padding: 0 24px;
+      text-align: center;
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .cross-link a {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--orange);
+      text-decoration: none;
+      padding: 10px 20px;
+      border: 1.5px solid var(--orange-border);
+      border-radius: var(--radius);
+      transition: all 0.15s;
+    }
+
+    .cross-link a:hover { background: var(--orange-light); border-color: var(--orange); }
+
+    /* ─── FOOTER ──────────────────────────── */
+    footer {
+      text-align: center;
+      padding: 32px 24px;
+      border-top: 1px solid var(--border);
+      color: var(--text-muted);
+      font-size: 13px;
+    }
+
+    footer a { color: var(--text-secondary); text-decoration: none; }
+    footer a:hover { color: var(--orange); }
+
+    /* ─── DESTINATION BOX ────────────────── */
+    .destination-box {
+      background: var(--success-bg);
+      border: 1px solid rgba(16, 185, 129, 0.25);
+      border-radius: var(--radius);
+      padding: 16px;
+      word-break: break-all;
+    }
+
+    .destination-url {
+      font-family: 'SF Mono', 'Fira Code', 'Courier New', monospace;
+      font-size: 15px;
+      font-weight: 700;
+      color: #065f46;
+      line-height: 1.6;
+    }
+
+    .destination-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .https-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+    }
+
+    .https-badge-secure { background: #d1fae5; color: #065f46; }
+    .https-badge-insecure { background: rgba(239, 68, 68, 0.1); color: #991b1b; }
+
+    .destination-domain {
+      font-size: 13px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    /* ─── BLOCKED DESTINATION BOX ────────── */
+    .destination-box-blocked {
+      background: rgba(239, 68, 68, 0.06);
+      border: 1px solid rgba(239, 68, 68, 0.2);
+      border-radius: var(--radius);
+      padding: 20px 16px;
+      text-align: center;
+    }
+
+    .blocked-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: 4px;
+      letter-spacing: 0.03em;
+      background: var(--red);
+      color: white;
+    }
+
+    .blocked-title {
+      margin-top: 12px;
+      font-size: 15px;
+      font-weight: 700;
+      color: #991b1b;
+    }
+
+    .blocked-desc {
+      margin-top: 6px;
+      font-size: 13px;
+      color: #991b1b;
+      line-height: 1.5;
+    }
+
+    .blocked-reason {
+      font-size: 13px;
+      color: #991b1b;
+      margin-top: 10px;
+      line-height: 1.5;
+      padding: 10px 12px;
+      background: rgba(239, 68, 68, 0.04);
+      border-radius: 6px;
+      border-left: 3px solid var(--red);
+      text-align: left;
+    }
+
+    /* ─── RESOLVING SPINNER ──────────────── */
+    .resolving-box {
+      text-align: center;
+      padding: 24px 16px;
+    }
+
+    .resolving-spinner {
+      display: inline-block;
+      width: 28px;
+      height: 28px;
+      border: 3px solid var(--border);
+      border-top-color: var(--orange);
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      margin-bottom: 10px;
+    }
+
+    .resolving-text {
+      font-size: 14px;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    .btn-resolving {
+      pointer-events: none;
+      opacity: 0.7;
+    }
+
+    .btn-spinner {
+      display: inline-block;
+      width: 16px;
+      height: 16px;
+      border: 2px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      flex-shrink: 0;
+    }
+
+    /* ─── ANIMATIONS ─────────────────────── */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* ─── RESPONSIVE ─────────────────────── */
+    @media (max-width: 768px) {
+      .builder-wrap { grid-template-columns: 1fr; }
+      .preview-card { position: static; }
+      .hero h1 { font-size: 30px; }
+      .hero p { font-size: 16px; }
+      .card { padding: 24px 20px; }
+      .cta-card { padding: 32px 24px; }
+      .cta-card h2 { font-size: 22px; }
+      .cta-features { gap: 16px; }
+      nav { padding: 0 16px; }
+      .nav-tools { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <a href="/" class="nav-logo">
+        <svg viewBox="0 0 88 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <text x="0" y="24" font-family="Inter, sans-serif" font-weight="800" font-size="26" fill="#ee6123">bit.ly</text>
+        </svg>
+        <span>Free Tools</span>
+      </a>
+      <div class="nav-tools">
+        <a href="/" class="nav-tool-link">UTM Builder</a>
+        <a href="/qr-generator/" class="nav-tool-link">QR Generator</a>
+        <a href="/link-in-bio/" class="nav-tool-link">Link-in-Bio</a>
+        <a href="/digital-business-card/" class="nav-tool-link">Business Card</a>
+        <a href="/digital-product-passport/" class="nav-tool-link">Product Passport</a>
+        <a href="/url-shortener/" class="nav-tool-link">URL Shortener</a>
+        <a href="/link-checker/" class="nav-tool-link active">Link Checker</a>
+      </div>
+    </div>
+    <a href="https://bitly.com/pages/pricing" class="nav-cta">Sign Up Free</a>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-badge">
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" width="14" height="14"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z"/></svg>
+      TRUST &amp; SAFETY
+    </div>
+    <h1>Link Checker</h1>
+    <p>See where shortened URLs lead before you click. Paste any short link to reveal its destination and check for safety warnings.</p>
+  </section>
+
+  <!-- BUILDER -->
+  <section class="builder-wrap">
+
+    <!-- LEFT: FORM -->
+    <div>
+
+      <!-- CHECK A SHORT LINK -->
+      <div class="card">
+        <div class="card-title">Check a Short Link</div>
+
+        <div class="field">
+          <label for="short-url">Short URL <span class="required">*</span></label>
+          <p class="hint">Paste any shortened URL (bit.ly, tinyurl.com, t.co, is.gd, etc.)</p>
+          <input id="short-url" type="url" placeholder="https://bit.ly/abc123" />
+          <div id="url-error" class="error-msg">Please enter a valid URL</div>
+        </div>
+
+        <button id="btn-check" class="btn-check-link" onclick="analyzeUrl()" disabled>
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg>
+          Check Link
+        </button>
+      </div>
+
+      <!-- HOW TO CHECK LINKS MANUALLY -->
+      <div class="card">
+        <div class="card-title">How to Check Links Manually</div>
+
+        <div class="guide-tabs">
+          <button class="guide-tab active" onclick="switchTab(this, 'tab-bitly')">Bitly</button>
+          <button class="guide-tab" onclick="switchTab(this, 'tab-tinyurl')">TinyURL</button>
+          <button class="guide-tab" onclick="switchTab(this, 'tab-other')">Other</button>
+        </div>
+
+        <div id="tab-bitly" class="guide-panel active">
+          <div class="info-box info-box-green">
+            <strong>Add <code>+</code> to any bit.ly link</strong> to see where it goes. For example, <code>bit.ly/abc123+</code> opens the Bitly preview page showing the destination URL, click statistics, and &mdash; crucially &mdash; any safety warnings if the link has been flagged as harmful.
+          </div>
+          <div class="info-box info-box-blue">
+            <strong>Bitly's Trust &amp; Safety team</strong> actively monitors links. If a destination has been identified as malicious, phishing, or otherwise harmful, the preview page will display a warning &mdash; protecting you before you ever visit the destination.
+          </div>
+        </div>
+
+        <div id="tab-tinyurl" class="guide-panel">
+          <div class="info-box info-box-green">
+            <strong>Change the domain to <code>preview.tinyurl.com</code></strong> instead of <code>tinyurl.com</code>. For example, <code>preview.tinyurl.com/abc123</code> shows you the destination URL before redirecting.
+          </div>
+        </div>
+
+        <div id="tab-other" class="guide-panel">
+          <div class="info-box info-box-blue">
+            <strong>is.gd / v.gd:</strong> Add a <code>-</code> (dash) to the end of the URL. For example, <code>is.gd/abc123-</code> shows link info and statistics.
+          </div>
+          <div class="info-box info-box-blue">
+            <strong>tiny.cc:</strong> Add a <code>~</code> (tilde) to the end. For example, <code>tiny.cc/abc123~</code> opens a preview page.
+          </div>
+          <div class="info-box info-box-orange">
+            <strong>t.co, goo.gl, ow.ly, rb.gy:</strong> These services do not offer a client-side preview trick. For these links, hover over them to see the destination in your browser's status bar, or open them in an incognito/private window.
+          </div>
+        </div>
+      </div>
+
+      <!-- LINK SAFETY TIPS -->
+      <div class="card">
+        <div class="card-title">Link Safety Tips</div>
+
+        <div class="info-box info-box-blue">
+          <strong>Hover before you click.</strong> In most browsers, hovering over a link shows the destination URL in the bottom-left status bar. This is your first line of defense against suspicious links.
+        </div>
+        <div class="info-box info-box-orange">
+          <strong>Be cautious with unsolicited links.</strong> Phishing attacks commonly use shortened URLs to hide malicious destinations. If a link arrives in an unexpected email, text, or message, check it before clicking.
+        </div>
+        <div class="info-box info-box-green">
+          <strong>Bitly actively monitors for harmful content.</strong> If a bit.ly link has been flagged by Bitly's Trust &amp; Safety team, the preview page will warn you before you reach the destination. This tool automates that check for you.
+        </div>
+      </div>
+    </div>
+
+    <!-- RIGHT: RESULTS PREVIEW -->
+    <div class="card preview-card">
+      <div class="card-title">Analysis Results</div>
+
+      <!-- Detected Service -->
+      <div class="preview-section">
+        <div class="preview-label">Detected Service</div>
+        <div id="service-display">
+          <div id="service-placeholder" class="service-placeholder">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.5" width="32" height="32" style="opacity:0.3;margin-bottom:8px;display:block;margin-left:auto;margin-right:auto;"><path stroke-linecap="round" stroke-linejoin="round" d="M13.19 8.688a4.5 4.5 0 011.242 7.244l-4.5 4.5a4.5 4.5 0 01-6.364-6.364l1.757-1.757m9.136-9.136a4.5 4.5 0 00-6.364 0l-4.5 4.5a4.5 4.5 0 006.364 6.364l1.757-1.757"/></svg>
+            Paste a short URL to analyze it
+          </div>
+          <div id="service-badge" class="service-badge" style="display:none;">
+            <div id="service-badge-icon" class="service-badge-icon">B</div>
+            <div class="service-badge-info">
+              <div id="service-badge-name" class="service-badge-name"></div>
+              <div id="service-badge-url" class="service-badge-url"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Link Analysis -->
+      <div class="preview-section">
+        <div class="preview-label">Link Analysis</div>
+        <div id="analysis-checks">
+          <div class="service-placeholder" style="padding:12px;">Enter a URL above to see analysis</div>
+        </div>
+      </div>
+
+      <!-- Destination URL -->
+      <div class="preview-section">
+        <div class="preview-label">Destination URL</div>
+        <div id="destination-area">
+          <div class="preview-url-box">
+            <div class="preview-url-placeholder">Click "Check Link" to resolve the destination</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Actions -->
+      <div class="actions">
+        <button id="btn-copy-dest" class="btn btn-primary" onclick="copyDestinationUrl()" disabled style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg>
+          <span id="btn-copy-dest-text">Copy Destination URL</span>
+        </button>
+        <div class="actions-row">
+          <button id="btn-visit-dest" class="btn btn-secondary" onclick="visitDestination()" disabled style="flex:1;justify-content:center;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"/></svg>
+            Visit Destination
+          </button>
+          <button id="btn-open-preview" class="btn btn-secondary" onclick="openPreviewPage()" disabled style="flex:1;justify-content:center;">
+            <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M2.036 12.322a1.012 1.012 0 010-.639C3.423 7.51 7.36 4.5 12 4.5c4.638 0 8.573 3.007 9.963 7.178.07.207.07.431 0 .639C20.577 16.49 16.64 19.5 12 19.5c-4.638 0-8.573-3.007-9.963-7.178z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+            Preview Page
+          </button>
+        </div>
+        <button class="btn btn-secondary" onclick="resetForm()" style="width:100%;justify-content:center;">
+          <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/></svg>
+          Reset
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA BANNER -->
+  <section class="cta-banner">
+    <div class="cta-card">
+      <h2>Know where every link leads</h2>
+      <p>With Bitly, every short link includes built-in safety monitoring, click analytics, and transparent preview pages. Keep your audience safe.</p>
+      <a href="https://bitly.com/pages/pricing" class="cta-btn">
+        Get Started Free
+        <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="18" height="18"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+      </a>
+      <div class="cta-features">
+        <span>Link safety monitoring</span>
+        <span>Click analytics</span>
+        <span>Custom branded domains</span>
+        <span>QR Codes</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SEO CONTENT -->
+  <section class="seo-content">
+    <div class="card">
+      <div class="seo-header"><h3>About URL Shorteners &amp; Link Safety</h3></div>
+      <div class="seo-body">
+        <h4>What are URL shorteners?</h4>
+        <p>URL shorteners like Bitly, TinyURL, and others convert long web addresses into compact links that are easier to share. They are widely used on social media, in SMS campaigns, email marketing, and anywhere character counts matter. When someone clicks a short link, the shortening service redirects them to the original destination URL.</p>
+
+        <h4>Why can shortened URLs be risky?</h4>
+        <p>Because short links hide the actual destination, they can be exploited by bad actors to disguise links to phishing sites, malware downloads, or other malicious content. A link that looks harmless may redirect to a completely different website than expected. This is why it is important to verify where a short URL leads before clicking, especially if it arrives in an unsolicited message.</p>
+
+        <h4>How to check a short link before clicking</h4>
+        <p>Most URL shortening services offer a way to preview the destination without actually visiting it. For Bitly links, simply add a plus sign (+) to the end of the URL. For TinyURL, change the domain to preview.tinyurl.com. For is.gd, add a dash (-). These preview pages show you the full destination URL so you can decide whether it is safe before proceeding.</p>
+
+        <h4>How Bitly protects users</h4>
+        <p>Bitly operates an active Trust and Safety program that monitors links created on its platform. When a bit.ly link is identified as leading to harmful, malicious, or deceptive content, Bitly flags it and displays a warning on the preview page. This means that when you use this tool to check a Bitly link, you benefit from Bitly's safety infrastructure &mdash; any flagged content will be clearly indicated before you ever reach the destination.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CROSS-LINKS -->
+  <section class="cross-link">
+    <a href="/url-shortener/">
+      Also try: URL Shortener
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+    <a href="/qr-generator/">
+      Also try: QR Code Generator
+      <svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2.5" width="16" height="16"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+    </a>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>A free tool by <a href="https://bitly.com">Bitly</a> · <a href="/">UTM Builder</a> · <a href="/qr-generator/">QR Generator</a> · <a href="/link-in-bio/">Link-in-Bio</a> · <a href="/digital-business-card/">Business Card</a> · <a href="/digital-product-passport/">Product Passport</a> · <a href="/url-shortener/">URL Shortener</a> · Link Checker</p>
+  </footer>
+
+  <script>
+    // ─── SHORTENER SERVICES ─────────────────
+    var SERVICES = [
+      {
+        name: 'Bitly',
+        domains: ['bit.ly', 'j.mp', 'bitly.is'],
+        color: '#ee6123',
+        letter: 'B',
+        method: 'append',
+        suffix: '+',
+        hasSafetyCheck: true,
+        description: 'Bitly preview shows destination URL, click stats, and safety warnings for flagged links.',
+      },
+      {
+        name: 'TinyURL',
+        domains: ['tinyurl.com'],
+        color: '#2b6cb0',
+        letter: 'T',
+        method: 'prefix',
+        prefix: 'preview.tinyurl.com',
+        hasSafetyCheck: false,
+        description: 'TinyURL preview page shows the destination URL before redirecting.',
+      },
+      {
+        name: 'is.gd',
+        domains: ['is.gd'],
+        color: '#4a9c5d',
+        letter: 'i',
+        method: 'append',
+        suffix: '-',
+        hasSafetyCheck: false,
+        description: 'is.gd preview page shows link statistics and destination.',
+      },
+      {
+        name: 'v.gd',
+        domains: ['v.gd'],
+        color: '#4a9c5d',
+        letter: 'v',
+        method: 'append',
+        suffix: '-',
+        hasSafetyCheck: false,
+        description: 'v.gd preview page shows link statistics and destination.',
+      },
+      {
+        name: 'tiny.cc',
+        domains: ['tiny.cc'],
+        color: '#1a73e8',
+        letter: 'tc',
+        method: 'append',
+        suffix: '~',
+        hasSafetyCheck: false,
+        description: 'tiny.cc preview page shows the link destination.',
+      },
+      {
+        name: 'Twitter / X',
+        domains: ['t.co'],
+        color: '#1da1f2',
+        letter: 'X',
+        method: 'none',
+        hasSafetyCheck: false,
+        description: 'Twitter/X short links cannot be previewed client-side. Hover over the link in Twitter to see the expanded URL.',
+      },
+      {
+        name: 'Google (deprecated)',
+        domains: ['goo.gl'],
+        color: '#4285f4',
+        letter: 'G',
+        method: 'none',
+        hasSafetyCheck: false,
+        description: 'Google URL shortener is discontinued. These links may still redirect but cannot be previewed.',
+      },
+      {
+        name: 'Hootsuite',
+        domains: ['ow.ly'],
+        color: '#262626',
+        letter: 'H',
+        method: 'none',
+        hasSafetyCheck: false,
+        description: 'Hootsuite short links do not support client-side preview.',
+      },
+      {
+        name: 'Rebrandly',
+        domains: ['rb.gy', 'rebrand.ly'],
+        color: '#2563eb',
+        letter: 'R',
+        method: 'none',
+        hasSafetyCheck: false,
+        description: 'Rebrandly links do not support client-side preview.',
+      },
+      {
+        name: 'Short.io',
+        domains: ['short.io'],
+        color: '#6366f1',
+        letter: 'S',
+        method: 'none',
+        hasSafetyCheck: false,
+        description: 'Short.io links do not support client-side preview.',
+      },
+    ];
+
+    // ─── STATE ──────────────────────────────
+    var currentService = null;
+    var currentPreviewUrl = null;
+    var currentUrl = null;
+    var currentDestination = null;
+    var currentBlocked = false;
+    var currentBlockReason = null;
+    var debounceTimer = null;
+    var resolveCounter = 0;
+    var isResolving = false;
+
+    // ─── REFS ───────────────────────────────
+    var $shortUrl = document.getElementById('short-url');
+    var $urlError = document.getElementById('url-error');
+    var $btnCheck = document.getElementById('btn-check');
+    var $servicePlaceholder = document.getElementById('service-placeholder');
+    var $serviceBadge = document.getElementById('service-badge');
+    var $serviceBadgeIcon = document.getElementById('service-badge-icon');
+    var $serviceBadgeName = document.getElementById('service-badge-name');
+    var $serviceBadgeUrl = document.getElementById('service-badge-url');
+    var $analysisChecks = document.getElementById('analysis-checks');
+    var $destinationArea = document.getElementById('destination-area');
+    var $btnCopyDest = document.getElementById('btn-copy-dest');
+    var $btnVisitDest = document.getElementById('btn-visit-dest');
+    var $btnOpenPreview = document.getElementById('btn-open-preview');
+
+    // ─── HELPERS ────────────────────────────
+    function escHtml(str) {
+      var d = document.createElement('div');
+      d.textContent = str;
+      return d.innerHTML;
+    }
+
+    function isValidUrl(str) {
+      try {
+        var u = new URL(str);
+        return u.protocol === 'http:' || u.protocol === 'https:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function extractDomain(urlStr) {
+      try {
+        return new URL(urlStr).hostname.replace(/^www\./, '');
+      } catch (e) {
+        return urlStr;
+      }
+    }
+
+    function isHttps(urlStr) {
+      try {
+        return new URL(urlStr).protocol === 'https:';
+      } catch (e) {
+        return false;
+      }
+    }
+
+    // ─── SERVICE DETECTION ──────────────────
+    function detectService(urlStr) {
+      try {
+        var url = new URL(urlStr);
+        var hostname = url.hostname.toLowerCase().replace(/^www\./, '');
+        for (var i = 0; i < SERVICES.length; i++) {
+          var service = SERVICES[i];
+          for (var j = 0; j < service.domains.length; j++) {
+            if (hostname === service.domains[j]) {
+              return { service: service, url: url };
+            }
+          }
+        }
+        return { service: null, url: url };
+      } catch (e) {
+        return { service: null, url: null };
+      }
+    }
+
+    // ─── PREVIEW URL CONSTRUCTION ───────────
+    function buildPreviewUrl(service, url) {
+      if (!service || service.method === 'none') return null;
+
+      var urlStr = url.toString();
+
+      if (service.method === 'append') {
+        var clean = urlStr.replace(/\/+$/, '');
+        return clean + service.suffix;
+      }
+
+      if (service.method === 'prefix') {
+        var newUrl = new URL(url);
+        newUrl.hostname = service.prefix;
+        return newUrl.toString();
+      }
+
+      return null;
+    }
+
+    // ─── BLOCKED PAGE DETECTION ────────────
+    function detectBlockedPage(html) {
+      // Bitly-specific: "has been blocked/flagged by Bitly's systems"
+      var bitlyMatch = html.match(/has been (blocked|flagged) by Bitly/i);
+      if (bitlyMatch) {
+        var verb = bitlyMatch[1].toLowerCase();
+        return {
+          blocked: true,
+          reason: 'This link has been ' + verb + ' by Bitly\'s Trust & Safety systems as potentially harmful.'
+        };
+      }
+
+      // Bitly preview-page variant: "flagged as redirecting to malicious or spam content"
+      if (/flagged as redirecting to malicious or spam/i.test(html)) {
+        return {
+          blocked: true,
+          reason: 'This link has been flagged as redirecting to malicious or spam content.'
+        };
+      }
+
+      // Generic shortener warning detection:
+      // Require action keyword + threat keyword + context keyword to avoid false positives
+      var hasAction = /(blocked|flagged|suspended|disabled|removed|deactivated|restricted)/i.test(html);
+      var hasThreat = /(malicious|harmful|spam|phishing|unsafe|dangerous|suspicious|malware|deceptive|abusive)/i.test(html);
+      var hasContext = /(warning|caution|safety|security|trust|protect|risk)/i.test(html);
+
+      if (hasAction && hasThreat && hasContext) {
+        return {
+          blocked: true,
+          reason: 'This link appears to have been flagged as unsafe by the URL shortener service.'
+        };
+      }
+
+      return { blocked: false, reason: null };
+    }
+
+    // ─── RESOLVE URL VIA SERVERLESS FUNCTION ──
+    async function resolveUrl(shortUrl) {
+      var controller = new AbortController();
+      var timeout = setTimeout(function() { controller.abort(); }, 15000);
+
+      try {
+        var apiUrl = '/.netlify/functions/resolve-url?url=' + encodeURIComponent(shortUrl);
+        var resp = await fetch(apiUrl, { signal: controller.signal });
+        clearTimeout(timeout);
+
+        if (!resp.ok) {
+          return { resolved: false, blocked: false, blockReason: null };
+        }
+
+        var data = await resp.json();
+
+        return {
+          resolved: !!data.resolved,
+          destination: data.destination || null,
+          blocked: !!data.blocked,
+          blockReason: data.blockReason || null
+        };
+      } catch (e) {
+        clearTimeout(timeout);
+        return { resolved: false, blocked: false, blockReason: null };
+      }
+    }
+
+    // ─── DEBOUNCED STATIC ANALYSIS ──────────
+    function debouncedStaticAnalyze() {
+      clearTimeout(debounceTimer);
+      debounceTimer = setTimeout(staticAnalyze, 200);
+    }
+
+    // ─── INPUT LISTENER ─────────────────────
+    $shortUrl.addEventListener('input', function() {
+      var val = $shortUrl.value.trim();
+      $btnCheck.disabled = !val;
+
+      if (val) {
+        debouncedStaticAnalyze();
+      } else {
+        resetResults();
+      }
+    });
+
+    $shortUrl.addEventListener('keydown', function(e) {
+      if (e.key === 'Enter') {
+        e.preventDefault();
+        analyzeUrl();
+      }
+    });
+
+    // ─── STATIC ANALYSIS (no network) ───────
+    function staticAnalyze() {
+      var inputVal = $shortUrl.value.trim();
+      if (!inputVal) { resetResults(); return; }
+
+      var normalized = inputVal;
+      if (!normalized.startsWith('http://') && !normalized.startsWith('https://')) {
+        normalized = 'https://' + normalized;
+      }
+
+      if (!isValidUrl(normalized)) return;
+
+      var result = detectService(normalized);
+      currentService = result.service;
+      currentUrl = result.url;
+      currentPreviewUrl = currentService ? buildPreviewUrl(currentService, currentUrl) : null;
+
+      // Only update service badge — don't resolve yet
+      updateServiceDisplay();
+    }
+
+    // ─── MAIN ANALYSIS (with network) ───────
+    async function analyzeUrl() {
+      var inputVal = $shortUrl.value.trim();
+      if (!inputVal) { resetResults(); return; }
+
+      // Normalize — add https:// if missing
+      var normalized = inputVal;
+      if (!normalized.startsWith('http://') && !normalized.startsWith('https://')) {
+        normalized = 'https://' + normalized;
+      }
+
+      // Validate
+      if (!isValidUrl(normalized)) {
+        $shortUrl.classList.add('error');
+        $urlError.classList.add('visible');
+        resetResults();
+        return;
+      }
+
+      $shortUrl.classList.remove('error');
+      $urlError.classList.remove('visible');
+
+      var result = detectService(normalized);
+      currentService = result.service;
+      currentUrl = result.url;
+      currentPreviewUrl = currentService ? buildPreviewUrl(currentService, currentUrl) : null;
+      currentDestination = null;
+      currentBlocked = false;
+      currentBlockReason = null;
+
+      updateServiceDisplay();
+      showResolvingState();
+
+      // Resolve the URL
+      var myCounter = ++resolveCounter;
+      isResolving = true;
+      setBtnCheckResolving(true);
+
+      var resolution = await resolveUrl(normalized);
+
+      // Check if this is still the current request
+      if (myCounter !== resolveCounter) return;
+      isResolving = false;
+      setBtnCheckResolving(false);
+
+      currentBlocked = resolution.blocked;
+      currentBlockReason = resolution.blockReason;
+
+      // If blocked, withhold the destination URL for safety
+      if (resolution.resolved && !resolution.blocked) {
+        currentDestination = resolution.destination;
+      }
+
+      updateAnalysisChecks();
+      updateDestinationDisplay();
+      updateButtons();
+    }
+
+    // ─── CHECK BUTTON STATE ─────────────────
+    function setBtnCheckResolving(resolving) {
+      if (resolving) {
+        $btnCheck.disabled = true;
+        $btnCheck.classList.add('btn-resolving');
+        $btnCheck.innerHTML =
+          '<span class="btn-spinner"></span> Checking...';
+      } else {
+        $btnCheck.disabled = !$shortUrl.value.trim();
+        $btnCheck.classList.remove('btn-resolving');
+        $btnCheck.innerHTML =
+          '<svg fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"/></svg> Check Link';
+      }
+    }
+
+    // ─── SERVICE DISPLAY ────────────────────
+    function updateServiceDisplay() {
+      if (!currentUrl) {
+        $servicePlaceholder.style.display = 'block';
+        $serviceBadge.style.display = 'none';
+        return;
+      }
+
+      $servicePlaceholder.style.display = 'none';
+      $serviceBadge.style.display = 'flex';
+
+      if (currentService) {
+        $serviceBadgeIcon.style.background = currentService.color;
+        $serviceBadgeIcon.textContent = currentService.letter;
+        $serviceBadgeName.textContent = currentService.name;
+      } else {
+        $serviceBadgeIcon.style.background = '#9ca3af';
+        $serviceBadgeIcon.textContent = '?';
+        $serviceBadgeName.textContent = 'Unknown Service';
+      }
+
+      $serviceBadgeUrl.textContent = currentUrl.toString();
+    }
+
+    // ─── RESOLVING STATE (spinner) ──────────
+    function showResolvingState() {
+      $analysisChecks.innerHTML =
+        makeStatus('pass', 'Valid URL format', 'URL is properly formatted and can be analyzed.') +
+        (currentService
+          ? makeStatus('pass', 'Service recognized: ' + escHtml(currentService.name), escHtml(currentService.description))
+          : makeStatus('warn', 'Unknown shortener service', 'This domain is not in our database of known URL shorteners.')) +
+        '<div class="compliance-status status-warn">' +
+          '<div class="compliance-status-header">' +
+            '<span class="btn-spinner" style="border-color:var(--orange);border-top-color:#c2410c;width:14px;height:14px;border-width:2px;"></span>' +
+            ' Resolving destination...' +
+          '</div>' +
+          '<div class="compliance-status-body">Following redirects to find the final URL.</div>' +
+        '</div>';
+
+      $destinationArea.innerHTML =
+        '<div class="resolving-box">' +
+          '<div class="resolving-spinner"></div>' +
+          '<div class="resolving-text">Resolving URL...</div>' +
+        '</div>';
+
+      $btnCopyDest.disabled = true;
+      $btnVisitDest.disabled = true;
+      $btnOpenPreview.disabled = true;
+    }
+
+    // ─── ANALYSIS CHECKS ────────────────────
+    function updateAnalysisChecks() {
+      if (!currentUrl) {
+        $analysisChecks.innerHTML = '<div class="service-placeholder" style="padding:12px;">Enter a URL above to see analysis</div>';
+        return;
+      }
+
+      var html = '';
+
+      // Check: Valid URL
+      html += makeStatus('pass', 'Valid URL format', 'URL is properly formatted and can be analyzed.');
+
+      // Check: Service recognized
+      if (currentService) {
+        html += makeStatus('pass', 'Service recognized: ' + escHtml(currentService.name), escHtml(currentService.description));
+      } else {
+        html += makeStatus('warn', 'Unknown shortener service', 'This domain is not in our database of known URL shorteners. It may be a custom branded short domain or not a shortener at all.');
+      }
+
+      // Check: Blocked/Flagged
+      if (currentBlocked) {
+        html += makeStatus('fail', 'Link flagged as unsafe', currentBlockReason || 'This link has been flagged as potentially harmful by the URL shortener service.');
+        html += makeStatus('warn', 'Destination withheld', 'For your safety, the destination URL is not shown. This link has been identified as potentially dangerous.');
+      } else if (currentDestination) {
+        html += makeStatus('pass', 'Destination found', 'The final destination URL has been resolved successfully.');
+      } else if (currentPreviewUrl) {
+        html += makeStatus('warn', 'Could not resolve automatically', 'The destination could not be fetched directly. Use the preview page to see the destination.');
+      } else {
+        html += makeStatus('warn', 'Resolution failed', 'Could not determine the destination URL. Try opening the link in an incognito window.');
+      }
+
+      // Check: Preview available
+      if (currentPreviewUrl) {
+        html += makeStatus('pass', 'Preview page available', 'A preview URL is available for this service.');
+      }
+
+      // Check: Bitly safety (only for Bitly)
+      if (currentService && currentService.hasSafetyCheck && !currentBlocked) {
+        html += makeStatus('pass', 'Bitly safety monitoring', 'Bitly\'s Trust &amp; Safety team actively monitors this link. If flagged as harmful, the preview page will warn you.');
+      }
+
+      $analysisChecks.innerHTML = html;
+    }
+
+    function makeStatus(type, title, body) {
+      var iconSvg = '';
+      if (type === 'pass') {
+        iconSvg = '<svg fill="white" viewBox="0 0 16 16" width="12" height="12"><path d="M13.78 4.22a.75.75 0 010 1.06l-7.25 7.25a.75.75 0 01-1.06 0L2.22 9.28a.75.75 0 011.06-1.06L6 10.94l6.72-6.72a.75.75 0 011.06 0z"/></svg>';
+      } else if (type === 'fail') {
+        iconSvg = '<svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M6 18L18 6M6 6l12 12" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>';
+      } else {
+        iconSvg = '<svg fill="white" viewBox="0 0 24 24" width="12" height="12"><path d="M12 9v4m0 4h.01" stroke="white" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>';
+      }
+
+      return '<div class="compliance-status status-' + type + '">' +
+        '<div class="compliance-status-header">' +
+          '<span class="status-icon">' + iconSvg + '</span>' +
+          escHtml(title) +
+        '</div>' +
+        '<div class="compliance-status-body">' + body + '</div>' +
+      '</div>';
+    }
+
+    // ─── DESTINATION DISPLAY ────────────────
+    function updateDestinationDisplay() {
+      // BLOCKED/FLAGGED — do NOT show destination URL
+      if (currentBlocked) {
+        $destinationArea.innerHTML =
+          '<div class="destination-box-blocked" style="animation:fadeIn 0.3s ease;">' +
+            '<span class="blocked-badge">\u26A0\uFE0F FLAGGED</span>' +
+            '<div class="blocked-title">This link has been flagged as potentially harmful</div>' +
+            '<div class="blocked-desc">For your safety, the destination URL is not shown.</div>' +
+          '</div>';
+
+        if (currentBlockReason) {
+          $destinationArea.innerHTML +=
+            '<div class="blocked-reason">' +
+              '<strong>Details:</strong> ' + escHtml(currentBlockReason) +
+            '</div>';
+        }
+
+        if (currentService && currentService.hasSafetyCheck) {
+          $destinationArea.innerHTML +=
+            '<div class="info-box info-box-orange" style="margin-top:10px;font-size:12px;">' +
+              '<strong>Bitly Trust &amp; Safety:</strong> This link was flagged by Bitly\'s safety systems. Open the preview page to see Bitly\'s official warning.' +
+            '</div>';
+        }
+        return;
+      }
+
+      if (currentDestination) {
+        var domain = extractDomain(currentDestination);
+        var secure = isHttps(currentDestination);
+        var badgeClass = secure ? 'https-badge-secure' : 'https-badge-insecure';
+        var badgeText = secure ? '🔒 HTTPS' : '⚠️ HTTP';
+
+        $destinationArea.innerHTML =
+          '<div class="destination-box" style="animation:fadeIn 0.3s ease;">' +
+            '<div class="preview-url-label">This short link leads to:</div>' +
+            '<div class="destination-url">' + escHtml(currentDestination) + '</div>' +
+            '<div class="destination-meta">' +
+              '<span class="https-badge ' + badgeClass + '">' + badgeText + '</span>' +
+              '<span class="destination-domain">' + escHtml(domain) + '</span>' +
+            '</div>' +
+          '</div>';
+
+        // If Bitly, add safety note below
+        if (currentService && currentService.hasSafetyCheck) {
+          $destinationArea.innerHTML +=
+            '<div class="info-box info-box-green" style="margin-top:10px;font-size:12px;">' +
+              '<strong>Bitly Safety:</strong> For additional safety verification, open the preview page. Bitly flags harmful links with a warning.' +
+            '</div>';
+        }
+      } else if (currentPreviewUrl) {
+        // Fallback — show preview URL
+        $destinationArea.innerHTML =
+          '<div class="no-preview-msg" style="animation:fadeIn 0.3s ease;">' +
+            '<strong>Could not resolve the destination automatically.</strong><br>' +
+            'Open the preview page to see where this link leads:' +
+          '</div>' +
+          '<div class="preview-url-box" style="margin-top:8px;">' +
+            '<div class="preview-url-value">' + escHtml(currentPreviewUrl) + '</div>' +
+          '</div>';
+      } else if (currentService && currentService.method === 'none') {
+        $destinationArea.innerHTML =
+          '<div class="no-preview-msg" style="animation:fadeIn 0.3s ease;">' +
+            '<strong>Could not resolve the destination.</strong><br>' +
+            escHtml(currentService.name) + ' does not support a preview trick. Try hovering over the original link in your browser, or open it in a private/incognito window.' +
+          '</div>';
+      } else {
+        $destinationArea.innerHTML =
+          '<div class="no-preview-msg" style="animation:fadeIn 0.3s ease;">' +
+            '<strong>Could not resolve the destination.</strong><br>' +
+            'This URL could not be resolved. Try opening it in an incognito/private window to see where it leads.' +
+          '</div>';
+      }
+    }
+
+    // ─── BUTTON STATE ───────────────────────
+    function updateButtons() {
+      // When blocked: disable destination buttons, keep preview enabled
+      if (currentBlocked) {
+        $btnCopyDest.disabled = true;
+        $btnVisitDest.disabled = true;
+        $btnOpenPreview.disabled = !currentPreviewUrl;
+      } else {
+        $btnCopyDest.disabled = !currentDestination;
+        $btnVisitDest.disabled = !currentDestination;
+        $btnOpenPreview.disabled = !currentPreviewUrl;
+      }
+    }
+
+    // ─── ACTIONS ────────────────────────────
+    function copyDestinationUrl() {
+      var urlToCopy = currentDestination || currentPreviewUrl;
+      if (!urlToCopy) return;
+      navigator.clipboard.writeText(urlToCopy).then(function() {
+        var $t = document.getElementById('btn-copy-dest-text');
+        $t.textContent = 'Copied!';
+        $btnCopyDest.classList.replace('btn-primary', 'btn-success');
+        setTimeout(function() {
+          $t.textContent = 'Copy Destination URL';
+          $btnCopyDest.classList.replace('btn-success', 'btn-primary');
+        }, 2000);
+      });
+    }
+
+    function visitDestination() {
+      if (!currentDestination) return;
+      window.open(currentDestination, '_blank', 'noopener,noreferrer');
+    }
+
+    function openPreviewPage() {
+      if (!currentPreviewUrl) return;
+      window.open(currentPreviewUrl, '_blank', 'noopener,noreferrer');
+    }
+
+    // ─── GUIDE TABS ─────────────────────────
+    function switchTab(btn, panelId) {
+      document.querySelectorAll('.guide-tab').forEach(function(t) { t.classList.remove('active'); });
+      document.querySelectorAll('.guide-panel').forEach(function(p) { p.classList.remove('active'); });
+      btn.classList.add('active');
+      document.getElementById(panelId).classList.add('active');
+    }
+
+    // ─── RESET ──────────────────────────────
+    function resetResults() {
+      currentService = null;
+      currentPreviewUrl = null;
+      currentUrl = null;
+      currentDestination = null;
+      currentBlocked = false;
+      currentBlockReason = null;
+      resolveCounter++;
+
+      $servicePlaceholder.style.display = 'block';
+      $serviceBadge.style.display = 'none';
+      $analysisChecks.innerHTML = '<div class="service-placeholder" style="padding:12px;">Enter a URL above to see analysis</div>';
+      $destinationArea.innerHTML = '<div class="preview-url-box"><div class="preview-url-placeholder">Click "Check Link" to resolve the destination</div></div>';
+      $btnCopyDest.disabled = true;
+      $btnVisitDest.disabled = true;
+      $btnOpenPreview.disabled = true;
+    }
+
+    function resetForm() {
+      $shortUrl.value = '';
+      $shortUrl.classList.remove('error');
+      $urlError.classList.remove('visible');
+      $btnCheck.disabled = true;
+      setBtnCheckResolving(false);
+      resetResults();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  </script>
+
+</body>
+</html>
